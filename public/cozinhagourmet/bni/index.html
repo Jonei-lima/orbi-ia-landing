@@ -376,13 +376,14 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
         <h2 class="e e2" style="margin-top:12px">Onze lugares por episódio.</h2>
       </div>
       <p class="base e e2">Valores por episódio. Quanto mais conexão, mais protagonismo.</p>
+      <input class="codigo" id="codigo" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Código">
     </div>
     <div class="grade e e3">
       <div class="cota">
         <div class="selo"><b>4</b> patrocinadores por episódio</div>
         <div class="nome">Ingredientes</div>
         <div class="pra">Para a marca que entra com o que faz de melhor.</div>
-        <div><div class="preco">R$ 497 <small>por episódio</small></div>
+        <div><div class="preco oculto" data-i="3">Valor em conversa</div>
         <div class="mais-prod">+ seu produto ou serviço na noite</div></div>
         <ul>
           <li>Seu produto ou serviço em uso no jantar: sobremesa, decoração, bebida, flores e o que mais fizer sentido</li>
@@ -395,7 +396,7 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
         <div class="selo"><b>2</b> patrocinadores por episódio</div>
         <div class="nome">Sabores</div>
         <div class="pra">Para estar presente e ser vista por quem decide.</div>
-        <div class="preco">R$ 1.397 <small>por episódio</small></div>
+        <div class="preco oculto" data-i="0">Valor em conversa</div>
         <ul>
           <li>Filme da sua marca de 30 segundos, gravado durante o jantar</li>
           <li>Logo nos créditos do episódio</li>
@@ -407,7 +408,7 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
         <div class="selo"><b>3</b> patrocinadores por episódio</div>
         <div class="nome">Ambientes</div>
         <div class="pra">Protagonismo e conteúdo para usar depois.</div>
-        <div class="preco">R$ 2.597 <small>por episódio</small></div>
+        <div class="preco oculto" data-i="1">Valor em conversa</div>
         <ul>
           <li class="mais">Tudo da Sabores, mais:</li>
           <li>Filme da sua marca de 1 minuto</li>
@@ -424,7 +425,7 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
         <div class="selo"><b>2</b> patrocinadores por episódio</div>
         <div class="nome">Conexões</div>
         <div class="pra">A marca que apresenta a edição.</div>
-        <div class="preco">R$ 4.797 <small>por episódio</small></div>
+        <div class="preco oculto" data-i="2">Valor em conversa</div>
         <ul>
           <li class="mais">Tudo da Ambientes, mais:</li>
           <li>Filme da sua marca de 1min30, com produção dedicada</li>
@@ -541,5 +542,30 @@ window.iniciarDeck = function () {
 
 </script>
 <script>window.iniciarDeck();</script>
+<script>
+(function () {
+  var V = {"iv":"ZQsOSJJVK4pdnN8M","ct":"ZEYdmwQq3gvcHHmTTjXVVJuoiwTT6kGic+izuzBxUiHLn37nauUbvTSBNLltWK8vGVZir/WDaYfNf8I="}, precos = document.querySelectorAll('.preco[data-i]'), buf = '', aberto = false, campo = document.getElementById('codigo'), visor = document.getElementById('visor');
+  function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
+  async function tentar(cod) {
+    if (!(window.crypto && crypto.subtle)) return;
+    var k = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mesa:' + cod)), 'AES-GCM', false, ['decrypt']);
+    try {
+      var lista = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(V.iv) }, k, b64(V.ct))));
+      aberto = true; buf = ''; campo.blur();
+      precos.forEach(function (p) { p.innerHTML = lista[+p.dataset.i] + ' <small>por episódio</small>'; p.classList.remove('oculto', 'revelado'); void p.offsetWidth; p.classList.add('revelado'); });
+    } catch (e) {}
+  }
+  function esconder() { aberto = false; precos.forEach(function (p) { p.textContent = 'Valor em conversa'; p.classList.add('oculto'); p.classList.remove('revelado'); }); }
+  function letra(ch) { buf = (buf + ch.toUpperCase()).replace(/[^A-Z]/g, '').slice(-4); if (buf === 'NEXO') tentar(buf); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && visor.hidden && aberto) { esconder(); return; }
+    if (document.activeElement === campo) return;
+    if (e.key && e.key.length === 1 && /[a-zA-Z]/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) letra(e.key);
+  });
+  campo.addEventListener('input', function () { var v = campo.value; if (v) letra(v.slice(-1)); if (v.length > 10) campo.value = ''; });
+  precos.forEach(function (p) { p.addEventListener('click', function () { campo.focus(); }); });
+})();
+</script>
+
 </body>
 </html>
