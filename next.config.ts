@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     const novo = [{ type: "host" as const, value: "(www\\.)?programacozinhagourmet\\.com\\.br" }];
     const paginas = "fotos|checkin|confirmar|patrocinio|parceria|trama|episodio2|videos|direitos";
     return [
+      // Desenho da distribuidora: link antigo (sem senha) vai para a versão protegida
+      { source: "/distribuidora-frios-8m3r/:rest*", destination: "/desenho/distribuidora-frios", permanent: false },
       { source: "/cozinhagourmet", has: orbi, destination: `${CG}/`, permanent: true },
       { source: "/cozinhagourmet/site", has: orbi, destination: `${CG}/`, permanent: true },
       { source: `/cozinhagourmet/:pagina(${paginas})`, has: orbi, destination: `${CG}/:pagina`, permanent: true },
