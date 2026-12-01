@@ -279,16 +279,131 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
 </style>
 </head>
 <body>
-<div class="portao" id="portao">
-  <form id="acesso" autocomplete="off">
-    <img src="/cozinhagourmet/goodbom/img/cozinha-logo.png" alt="Cozinha Gourmet">
-    <label for="senha">Proposta reservada. Digite a senha para abrir.</label>
-    <input id="senha" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
-    <button type="submit">Abrir proposta</button>
-    <div class="erro" id="erro" aria-live="polite"></div>
-  </form>
-</div>
-<div class="palco-wrap"><div class="palco" id="palco"></div></div>
+<div class="palco-wrap"><div class="palco" id="palco">
+
+<section class="slide capa" aria-label="Capa">
+  <div class="bg" style="background-image:url('img/prato.jpg')"></div>
+  <div class="veu"></div>
+  <img class="logo e e1" src="/cozinhagourmet/goodbom/img/cozinha-logo.png" alt="Cozinha Gourmet">
+  <div class="meio">
+    <div class="rot e e2">Proposta para o GoodBom</div>
+    <h1 class="e e3">Gustavo, a primeira mesa já foi servida.</h1>
+    <p class="sub e e4">Em novembro ficou em cima. Agora não precisa ficar.</p>
+  </div>
+</section>
+<section class="slide" aria-label="A noite de 18 de novembro">
+  <div class="noite">
+    <div class="txt">
+      <div class="rot e e1">18 de novembro de 2026</div>
+      <h2 class="e e2">A primeira noite já foi servida.</h2>
+      <p class="apoio e e3">Showroom da <b>Lar Brasileiro</b>, no Cambuí. O chef <b>Ricardo Cleto</b> cozinhando ao vivo, a <b>Wendy Meira</b> conduzindo a noite e tudo gravado com qualidade de cinema. Casa cheia.</p>
+      <div class="mini e e4">
+        <figure><img src="/cozinhagourmet/goodbom/img/wendy.jpg" alt="Wendy Meira"><figcaption><b>Wendy Meira</b>apresentadora</figcaption></figure>
+        <figure><img src="/cozinhagourmet/goodbom/img/chef.jpg" alt="Chef Ricardo Cleto"><figcaption><b>Ricardo Cleto</b>chef do episódio</figcaption></figure>
+        <figure><img src="/cozinhagourmet/goodbom/img/prato.jpg" alt="Arroz de polvo"><figcaption><b>Arroz de polvo</b>prato principal</figcaption></figure>
+      </div>
+    </div>
+    <figure class="vid e e3"><video src="vid/episodio.mp4" poster="vid/episodio.jpg" muted loop playsinline preload="metadata"></video><button class="ampliar" type="button">Ampliar com som</button></figure>
+  </div>
+</section>
+<section class="slide" aria-label="Números">
+  <div class="nums">
+    <div>
+      <div class="rot e e1">O que já rendeu</div>
+      <h2 class="e e2" style="margin-top:14px">Números reais. Sem projeção.</h2>
+    </div>
+    <div class="graf e e3">
+      <div class="card"><div class="n"><span class="cont" data-alvo="43">0</span></div><div class="l">pessoas presentes no jantar</div><div class="pontos" data-qtd="43"></div><div class="nota">cada ponto é uma pessoa</div></div>
+      <div class="card"><div class="n">+<span class="cont" data-alvo="800">0</span></div><div class="l">novos seguidores do programa</div><div class="pontos q" data-qtd="80"></div><div class="nota">cada quadrado são 10 seguidores</div></div>
+      <div class="card barras">
+        <div><div class="n" style="font-size:72px">+<span class="cont" data-alvo="300">0</span> mil</div><div class="l">visualizações dos conteúdos</div><div class="trilho"><i style="--w:100%"></i></div></div>
+        <div><div class="n" style="font-size:72px">+<span class="cont" data-alvo="230">0</span> mil</div><div class="l">pessoas alcançadas</div><div class="trilho"><i style="--w:76.7%"></i></div></div>
+      </div>
+    </div>
+    <p class="rodape e e4">De 28 de outubro a 23 de novembro de 2026. O episódio completo e os próximos cortes ainda vão somar a esses números.</p>
+  </div>
+</section>
+<section class="slide" aria-label="Depoimentos">
+  <div class="depo">
+    <figure class="vid e e2"><video src="vid/gleice.mp4" poster="vid/gleice.jpg" muted loop playsinline preload="metadata"></video><button class="ampliar" type="button">Ampliar com som</button></figure>
+    <div class="lado">
+      <div class="rot e e1">Não acredite em nós</div>
+      <h2 class="e e2">Acredite em quem estava lá.</h2>
+      <div class="quotes e e3">
+        <blockquote><span class="tag">Nota 10</span><p>O espaço escolhido foi perfeito, ambiente sofisticado e descontraído. Atendimento, comida e muita conexão. Adorei o formato.</p><cite>Milena · convidada</cite></blockquote>
+        <blockquote><span class="tag">Nota 10</span><p>A experiência foi de muito bom gosto. Todos servidos no tempo ideal, desde o atendimento na recepção até a finalização do evento.</p><cite>Fernando · convidado</cite></blockquote>
+        <blockquote><span class="tag">Nota 10</span><p>Achei maravilhoso tudo! Comida, lugar, conexões.</p><cite>Joyce · convidada</cite></blockquote>
+      </div>
+      <p class="rodape e e4">No vídeo, <b>Gleici Alves Maria</b>, da <b>Lar Brasileiro</b>, Casa do Episódio 1. As notas vieram da pesquisa que a <b>Clara</b> fez com os convidados depois do jantar.</p>
+    </div>
+  </div>
+</section>
+<section class="slide" aria-label="A temporada">
+  <div class="pad"><div class="temp">
+    <div>
+      <div class="rot e e1">A temporada</div>
+      <h2 class="e e2" style="font-size:66px;font-weight:300;margin-top:14px">Quem recebeu o primeiro episódio pediu mais três.</h2>
+    </div>
+    <div class="datas e e3">
+      <div><span>15 de dezembro</span><b>Lar Brasileiro</b><em>Campinas</em></div>
+      <div><span>16 de dezembro</span><b>Vini Colchões</b><em>Sumaré</em></div>
+      <div><span>Janeiro</span><b>Lar Brasileiro</b><em>Campinas</em></div>
+      <div><span>Fevereiro</span><b>Lar Brasileiro</b><em>Campinas</em></div>
+    </div>
+  </div></div>
+</section>
+<section class="slide" aria-label="O lugar do GoodBom">
+  <div class="papel">
+    <div class="foto"><div class="bg" style="background-image:url('img/chef.jpg')"></div></div>
+    <div class="txt">
+      <div class="rot e e1">O lugar do GoodBom</div>
+      <h2 class="e e2">A cozinha do programa, abastecida pelo GoodBom.</h2>
+      <ul class="lista-g e e3">
+        <li>Os ingredientes de cada prato vêm do <b>GoodBom</b>, nos quatro episódios.</li>
+        <li>O chef cozinha com os produtos em cena, e a <b>Wendy Meira</b> conta de onde eles vêm.</li>
+        <li>A marca na abertura do episódio, no cardápio e nas redes do programa.</li>
+        <li>Gravado por <b>Jonata Coradini</b>, que vocês já conhecem.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="slide" aria-label="Investimento">
+  <div class="pad"><div class="invest">
+    <div>
+      <div class="rot e e1">Investimento</div>
+      <h2 class="e e2" style="font-size:62px;font-weight:300;margin-top:14px">Valores por episódio.</h2>
+      <p class="apoio e e2" style="margin-top:18px;font-size:24px;color:#D2C9B1">O mesmo investimento vale para cada uma das quatro datas: 15 e 16 de dezembro, janeiro e fevereiro.</p>
+    </div>
+    <div class="valores e e3">
+      <div><span>Cota principal</span><b>R$ 3.997</b><em>por episódio</em></div>
+      <div class="mais">+</div>
+      <div><span>Insumos GoodBom</span><b>R$ 1.800</b><em>por episódio, em produtos usados na cozinha</em></div>
+    </div>
+  </div></div>
+</section>
+<section class="slide" aria-label="Preferência">
+  <div class="pad"><div class="frase">
+    <div class="rot e e1">Um lugar só</div>
+    <h2 class="e e2">Cada episódio tem lugar para um supermercado. Esse lugar está guardado para o GoodBom.</h2>
+    <div class="fio"></div>
+    <p class="apoio e e3">Esse espaço está reservado para o GoodBom até <b>5 de dezembro</b>. A temporada vai acontecer de qualquer forma. A gente gostaria que fosse com vocês.</p>
+    <p class="gancho e e4">O que falta para o GoodBom estar na mesa no dia 15?</p>
+  </div></div>
+</section>
+<section class="slide fim" aria-label="Próximo passo">
+  <div class="bg" style="background-image:url('img/sorriso.jpg')"></div>
+  <div class="veu"></div>
+  <div class="meio">
+    <div class="rot e e1">Próximo passo</div>
+    <h2 class="e e2">Uma conversa e a gente reserva as quatro datas.</h2>
+    <div class="contatos e e3">
+      <div><span>Fale direto comigo</span><b>Jonei Lima</b><em>(19) 98141-0667</em></div>
+    </div>
+  </div>
+  <div class="equipe e e5"><b>Agência Nexo</b><br>Jonei Lima · estratégia e publicidade<br>Jonata Coradini · direção, fotografia e edição<br>Vinicius Baumgartner · comercial</div>
+</section>
+
+</div></div>
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Vídeo ampliado" hidden>
   <div class="visor-caixa">
     <video id="visorVideo" controls playsinline controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video>
@@ -365,32 +480,6 @@ window.iniciarDeck = function () {
 };
 
 </script>
-<script>
-(function () {
-  var P = {"salt":"Iw4prd0qfPJBZ4PrXEBdzg==","iv":"PwbARhKhBmzJCkYN","ct":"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","it":150000};
-  function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
-  async function abrir(senha) {
-    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
-    var chave = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(P.salt), iterations: P.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    var txt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(P.iv) }, chave, b64(P.ct));
-    document.getElementById('palco').innerHTML = new TextDecoder().decode(txt);
-    document.getElementById('portao').hidden = true;
-    window.iniciarDeck();
-    try { sessionStorage.setItem('cg-goodbom', senha); } catch (e) {}
-  }
-  document.getElementById('acesso').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var s = document.getElementById('senha').value, erro = document.getElementById('erro');
-    erro.textContent = '';
-    var tentativas = [s, s.trim(), s.trim().toLowerCase(), s.replace(/\s+/g, '').toLowerCase()];
-    (function proxima(i) {
-      if (i >= tentativas.length) { erro.textContent = 'Senha incorreta. Confira e tente de novo.'; return; }
-      abrir(tentativas[i]).catch(function () { proxima(i + 1); });
-    })(0);
-  });
-  try { var guardada = sessionStorage.getItem('cg-goodbom'); if (guardada) abrir(guardada).catch(function () {}); } catch (e) {}
-  document.getElementById('senha').focus();
-})();
-</script>
+<script>window.iniciarDeck();</script>
 </body>
 </html>
