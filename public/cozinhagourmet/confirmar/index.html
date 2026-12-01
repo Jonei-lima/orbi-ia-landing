@@ -46,7 +46,7 @@ footer{text-align:center;color:rgba(239,231,215,.4);font-size:11px;margin-top:26
 <p class="eyebrow">Confirmação de presença</p>
 <h1>Sua mesa está reservada?</h1>
 <p class="sub">Preencha seus dados para confirmar presença no jantar do <b>Cozinha Gourmet</b>.</p>
-<div class="card"><div class="date">18<small>NOV · QUA</small></div><div><strong>19h30 · Lar Brasileiro</strong><span>Rua Antônio Lapa, 240 · Cambuí, Campinas</span><br><a href="https://maps.app.goo.gl/oJUG9NQyQiiCt1Dq7" target="_blank" rel="noopener">Ver no mapa</a></div></div>
+<div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div>
 <form id="f" novalidate>
 <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off">
 <label for="nome"><b>Nome completo</b> <span class="req">(obrigatório)</span></label><input id="nome" name="nome" type="text" autocomplete="name" required>
@@ -64,7 +64,7 @@ footer{text-align:center;color:rgba(239,231,215,.4);font-size:11px;margin-top:26
 <p class="msg" id="msg"></p>
 </form>
 </section>
-<section id="ok" class="done hidden"><div class="ok">✓</div><h1 id="okt">Presença confirmada.</h1><p class="sub" id="oks">Enviamos a confirmação no seu WhatsApp. Na chegada, leia o QR Code da recepção para registrar sua entrada.</p><div class="card"><div class="date">18<small>NOV · QUA</small></div><div><strong>19h30 · Lar Brasileiro</strong><span>Rua Antônio Lapa, 240 · Cambuí, Campinas</span><br><a href="https://maps.app.goo.gl/oJUG9NQyQiiCt1Dq7" target="_blank" rel="noopener">Ver no mapa</a></div></div></section>
+<section id="ok" class="done hidden"><div class="ok">✓</div><h1 id="okt">Presença confirmada.</h1><p class="sub" id="oks">Enviamos a confirmação no seu WhatsApp. Na chegada, leia o QR Code da recepção para registrar sua entrada.</p><div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div></section>
 <footer>Cozinha Gourmet · Seus dados são usados apenas para a comunicação deste evento.</footer>
 <a class="orbi" href="https://www.agenteorbiia.com" target="_blank" rel="noopener"><span>Desenvolvido por</span><img src="/cozinhagourmet/img/orbi-ia.png" alt="ORBI IA"><small>Automação de agentes de IA</small></a>
 
@@ -101,4 +101,14 @@ async function enviar(status){
 }
 f.addEventListener('submit',e=>{e.preventDefault();enviar('confirmado')});
 document.getElementById('nao').addEventListener('click',()=>enviar('recusado'));
-</script></body></html>
+</script><script>
+(function(){const M=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],W=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+fetch('/api/cg/rsvp?e='+encodeURIComponent(EV)).then(r=>r.ok?r.json():null).then(j=>{const cards=document.querySelectorAll('.card.ev');
+if(!j||!j.evento){cards.forEach(c=>c.remove());return}const e=j.evento;
+const d=new Date(new Date(e.data_hora).toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0');
+cards.forEach(c=>{c.querySelector('.ev-d').textContent=d.getDate();c.querySelector('.ev-w').textContent=M[d.getMonth()]+' · '+W[d.getDay()];
+c.querySelector('.ev-t').textContent=hh+' · '+e.local;c.querySelector('.ev-e').textContent=e.endereco||'';
+const a=c.querySelector('.ev-m');if(e.maps_url)a.href=e.maps_url;else a.remove();c.style.visibility='visible'});}).catch(()=>document.querySelectorAll('.card.ev').forEach(c=>c.remove()));})();
+</script>
+</body></html>

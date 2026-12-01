@@ -12,6 +12,15 @@ function textoEspera(primeiro: string, data: string, motivo?: string, limite?: n
   return `Oi, ${primeiro}! Aqui é a Clara, do *Projeto Cozinha Gourmet*. Obrigada pelo carinho em confirmar! Os lugares do jantar de ${data} já foram preenchidos.\n\n${pergunta}`;
 }
 
+// Dados públicos do jantar para a página de confirmação (?e=slug; sem slug, o próximo jantar ativo)
+export async function GET(req: Request) {
+  const slug = new URL(req.url).searchParams.get("e") || "";
+  const ev = await getEvento(slug.slice(0, 40));
+  if (!ev) return NextResponse.json({ ok: false }, { status: 404 });
+  const { titulo, data_hora, local, endereco, maps_url } = ev;
+  return NextResponse.json({ ok: true, evento: { titulo, data_hora, local, endereco, maps_url } }, { headers: { "Cache-Control": "no-store" } });
+}
+
 export async function POST(req: Request) {
   try {
     const b = await req.json();
