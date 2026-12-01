@@ -1,0 +1,111 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel da equipe · Nexo e Cozinha Gourmet</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/cozinhagourmet/img/cg-favicon-64.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+:root{--g:#0E2A1E;--g2:#163a2a;--gold:#C9A45C;--cream:#F4EEDF;--ink:#1d2420;--muted:#6b706a;--line:#e4dccb;--red:#b4432e;--blue:#2f6f8f;--ok:#3c7a4a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:15px}
+h1,h2,.num{font-family:Fraunces,Georgia,serif;font-weight:700}
+header{background:var(--g);color:var(--cream);padding:22px 20px 26px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{height:38px}
+.top small{color:#b9c1b6;font-size:12px}
+h1{font-size:26px;margin-top:14px}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.ev{background:var(--g2);border:1px solid rgba(201,164,92,.35);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.ev .num{font-size:40px;color:var(--gold);line-height:1}
+.ev b{display:block;font-size:14px}.ev span{font-size:12.5px;color:#cfc8b6}
+main{padding:22px 20px 60px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{font-size:18px;margin-bottom:10px}
+.bar{margin:9px 0}
+.bar .l{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}
+.bar .l em{font-style:normal;color:var(--muted)}
+.bar .t{height:9px;background:#efe8d8;border-radius:9px;overflow:hidden;display:flex}
+.bar .t i{display:block;height:100%}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.filtros button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.filtros button.on{background:var(--g);color:var(--cream);border-color:var(--g)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.col h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--muted)}
+.tk{background:#fff;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;padding:11px 12px;margin-bottom:10px}
+.tk .p{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tk .tt{font-weight:700;margin-top:3px;line-height:1.35}
+.tk .d{font-size:13px;color:var(--muted);margin-top:4px}
+.tk .m{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:8px;color:var(--muted)}
+.tk .n{font-size:12.5px;margin-top:7px;background:#f7f3ea;border-radius:7px;padding:6px 8px}
+.c-atr .tk{border-left-color:var(--red)}.c-atr h3{color:var(--red)}
+.c-and .tk{border-left-color:var(--blue)}.c-and h3{color:var(--blue)}
+.c-fei .tk{border-left-color:var(--ok);opacity:.8}.c-fei h3{color:var(--ok)}
+.c-fei .tt{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.hist{margin-top:22px}
+.hist li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.hist li small{color:var(--muted);margin-right:6px}
+.hist ul{padding:0}
+.vazio{font-size:13px;color:var(--muted);padding:8px 2px}
+#erro{display:none;padding:60px 20px;text-align:center}
+@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}.bars{grid-template-columns:1fr}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}h1{font-size:22px}}
+</style></head><body>
+<header><div class="wrap">
+ <div class="top"><img src="/cozinhagourmet/img/cg-logo.png" alt="Cozinha Gourmet"><small id="atual"></small></div>
+ <h1>Painel da equipe</h1>
+ <div class="evs" id="evs"></div>
+</div></header>
+<main><div class="wrap" id="app">
+ <div class="bars">
+  <div class="card"><h2>Por projeto</h2><div id="porProjeto"></div></div>
+  <div class="card"><h2>Por pessoa</h2><div id="porPessoa"></div>
+   <div class="leg"><span><i style="background:var(--ok)"></i>feito</span><span><i style="background:var(--blue)"></i>em andamento</span><span><i style="background:#d7cfbc"></i>a fazer</span><span><i style="background:var(--red)"></i>atrasado</span></div></div>
+ </div>
+ <div class="filtros" id="filtros"></div>
+ <div class="cols">
+  <div class="col c-atr"><h3>Atrasado <span id="nA"></span></h3><div id="cA"></div></div>
+  <div class="col"><h3>A fazer <span id="nF"></span></h3><div id="cF"></div></div>
+  <div class="col c-and"><h3>Em andamento <span id="nE"></span></h3><div id="cE"></div></div>
+  <div class="col c-fei"><h3>Feito <span id="nD"></span></h3><div id="cD"></div></div>
+ </div>
+ <div class="card hist"><h2>Últimas atualizações</h2><ul id="hist"></ul></div>
+</div>
+<div id="erro"><h2>Link sem acesso.</h2><p style="margin-top:10px;color:var(--muted)">Peça o link do painel para a Clara no grupo.</p></div>
+</main>
+<script>
+const K=new URLSearchParams(location.search).get('k')||'';
+let D=null, filtro='todos';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dia=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7):'sem prazo';
+const hora=iso=>new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+function estado(t,hoje){if(t.status==='feita')return'D';if(t.prazo&&t.prazo<hoje)return'A';return t.status==='andamento'?'E':'F'}
+function barra(nome,ts,hoje){const n=ts.length||1,c={D:0,E:0,F:0,A:0};ts.forEach(t=>c[estado(t,hoje)]++);
+ return `<div class="bar"><div class="l"><span>${esc(nome)}</span><em>${c.D} de ${ts.length} feitas${c.A?` · ${c.A} atrasada${c.A>1?'s':''}`:''}</em></div><div class="t">
+ <i style="width:${c.D/n*100}%;background:var(--ok)"></i><i style="width:${c.E/n*100}%;background:var(--blue)"></i><i style="width:${c.F/n*100}%;background:#d7cfbc"></i><i style="width:${c.A/n*100}%;background:var(--red)"></i></div></div>`}
+function render(){
+ const hoje=D.hoje, nomes=Object.fromEntries(D.equipe.map(p=>[p.pessoa,p.nome]));
+ document.getElementById('atual').textContent='Atualizado '+hora(new Date().toISOString());
+ const h0=new Date(hoje+'T12:00:00');
+ document.getElementById('evs').innerHTML=D.eventos.map(e=>{const d=Math.round((new Date(e.data+'T12:00:00')-h0)/864e5);
+  return `<div class="ev"><div class="num">${d>0?d:d===0?'Hoje':'✓'}</div><div><b>${esc(e.nome)}</b><span>${d>1?'dias até ':d===1?'dia até ':''}${dia(e.data)}</span></div></div>`}).join('');
+ const projs=[...new Set(D.tarefas.map(t=>t.projeto))];
+ document.getElementById('porProjeto').innerHTML=projs.map(p=>barra(p,D.tarefas.filter(t=>t.projeto===p),hoje)).join('');
+ document.getElementById('porPessoa').innerHTML=D.equipe.map(p=>barra(p.nome,D.tarefas.filter(t=>t.pessoa===p.pessoa),hoje)).join('');
+ const fs=[['todos','Todos'],...D.equipe.map(p=>[p.pessoa,p.nome])];
+ document.getElementById('filtros').innerHTML=fs.map(([k,v])=>`<button data-f="${k}" class="${k===filtro?'on':''}">${esc(v)}</button>`).join('');
+ const lista=D.tarefas.filter(t=>filtro==='todos'||t.pessoa===filtro);
+ for(const s of ['A','F','E','D']){const ts=lista.filter(t=>estado(t,hoje)===s);
+  if(s==='D')ts.sort((a,b)=>(b.concluida||'').localeCompare(a.concluida||''));
+  document.getElementById('n'+s).textContent=ts.length;
+  document.getElementById('c'+s).innerHTML=ts.length?ts.map(t=>`<div class="tk"><div class="p">${esc(nomes[t.pessoa]||t.pessoa)} · ${esc(t.projeto)}</div><div class="tt">${esc(t.titulo)}</div>${t.detalhe?`<div class="d">${esc(t.detalhe)}</div>`:''}${t.nota?`<div class="n">${esc(t.nota)}</div>`:''}<div class="m"><span>${s==='D'?'feita '+(t.concluida?hora(t.concluida):''):'prazo '+dia(t.prazo)}</span><span>#${t.id}</span></div></div>`).join(''):'<div class="vazio">Nada aqui.</div>'}
+ document.getElementById('hist').innerHTML=(D.historico||[]).map(h=>`<li><small>${hora(h.quando)}</small><b>${esc(h.quem)}</b> ${esc(h.o_que)} · ${esc(h.titulo)}</li>`).join('')||'<li class="vazio">Ainda sem atualizações.</li>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;render()}});
+async function carregar(){try{const r=await fetch('/api/cg/equipe?k='+encodeURIComponent(K),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();render()}
+ catch(e){if(!D){document.getElementById('app').style.display='none';document.getElementById('erro').style.display='block'}}}
+carregar();setInterval(carregar,60000);
+</script>
+</body></html>
