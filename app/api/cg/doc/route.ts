@@ -167,8 +167,11 @@ export async function POST(req: Request) {
       const semValor = !!MODELOS[modelo].semValor;
       const valor = semValor ? 0 : Number(String(b.valor || "").replace(/\./g, "").replace(",", "."));
       if (!semValor && (!valor || valor <= 0)) return err("Informe o valor.");
-      const ev = await getEvento(String(b.evento || ""));
-      const data = ev ? new Date(ev.data_hora).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" }) : "[data do episódio]";
+      // Data do episódio: a do formulário (AAAA-MM-DD); sem ela, o primeiro evento ativo do banco
+      const dataForm = /^\d{4}-\d{2}-\d{2}$/.test(String(b.data_episodio || "")) ? String(b.data_episodio) : "";
+      const ev = dataForm ? null : await getEvento(String(b.evento || ""));
+      const fmt = (d: Date) => d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" });
+      const data = dataForm ? fmt(new Date(dataForm + "T12:00:00-03:00")) : ev ? fmt(new Date(ev.data_hora)) : "[data do episódio]";
       // Contratos da ORBI: mensalidade, renovação, vencimento, volume, CNAEs e foro
       let extras: Record<string, string> | undefined;
       if (orbiDoc) {
@@ -282,7 +285,7 @@ export async function POST(req: Request) {
       if (acao === "admin_enviar") {
         if (doc.status !== "rascunho") return err("Este documento já foi liberado.");
         // Não libera com campo em aberto ou marcador que não foi trocado
-        const abertos = doc.clausulas.flatMap(c => c.itens).filter(i => /\[PREENCHER|\{\{[A-Z_]+\}\}/.test(i.texto)).map(i => i.n);
+        const abertos = doc.clausulas.flatMap(c => c.itens).filter(i => /\[PREENCHER|\[data do episódio|\{\{[A-Z_]+\}\}/.test(i.texto)).map(i => i.n);
         if (abertos.length) return err(`Ainda há campos em aberto ([PREENCHER]) nos itens ${abertos.join(", ")}. Complete o texto ou apague o item antes de liberar.`);
         await supabase.from("cg_docs").update({ status: "enviado", updated_at: new Date().toISOString() }).eq("id", doc.id);
         await evento(doc, req, "liberado");
