@@ -12,6 +12,44 @@ export type Ctx = {
 type Bruta = { titulo: string; itens: string[] };
 
 const COTAS: Record<string, { nome: string; filme: string; extra: string[]; convites: string }> = {
+  // Cotas novas (nov/2026): Sabores, Ambientes, Conexões. Mesmas entregas das antigas, nomes do slogan do programa.
+  termo_sabores: {
+    nome: "Sabores",
+    filme: "1 (um) filme de 30 segundos da {{EMPRESA}}, gravado durante o jantar",
+    extra: [
+      "Logo da {{EMPRESA}} nos créditos do episódio.",
+    ],
+    convites: "2 (dois)",
+  },
+  termo_ambientes: {
+    nome: "Ambientes",
+    filme: "1 (um) filme de 1 minuto da {{EMPRESA}}, gravado durante o jantar",
+    extra: [
+      "Logo da {{EMPRESA}} nos créditos do episódio.",
+      "Espaço de exposição em posição de destaque na noite do jantar.",
+      "Produto da {{EMPRESA}} em cena durante o episódio.",
+      "Menção da {{EMPRESA}} nos stories do programa, com marcação do seu perfil.",
+      "1 (um) corte do episódio com a marca da {{EMPRESA}}, entregue para as suas redes.",
+      "Relatório de alcance do episódio, em até 30 (trinta) dias após a publicação.",
+    ],
+    convites: "2 (dois)",
+  },
+  termo_conexoes: {
+    nome: "Conexões",
+    filme: "1 (um) filme de 1min30 da {{EMPRESA}}, com produção dedicada, gravado durante o jantar",
+    extra: [
+      "Logo da {{EMPRESA}} nos créditos do episódio.",
+      "\"{{EMPRESA}} apresenta\" na abertura e no encerramento do episódio, ao lado dos demais patrocinadores da cota Conexões.",
+      "A apresentadora fala sobre a {{EMPRESA}} e seus produtos durante o episódio.",
+      "Bate-bola da apresentadora com o responsável pela {{EMPRESA}}, gravado durante o jantar.",
+      "Fala de boas-vindas da {{EMPRESA}} aos convidados.",
+      "Espaço de exposição em posição de destaque na noite do jantar e produto da {{EMPRESA}} em cena durante o episódio.",
+      "Menção da {{EMPRESA}} nos stories do programa, com marcação do seu perfil.",
+      "1 (um) corte do episódio com a marca da {{EMPRESA}}, entregue para as suas redes.",
+      "Relatório de alcance do episódio, em até 30 (trinta) dias após a publicação.",
+    ],
+    convites: "3 (três)",
+  },
   termo_entrada: {
     nome: "Entrada",
     filme: "1 (um) filme de 30 segundos da {{EMPRESA}}, gravado durante o jantar",
@@ -589,6 +627,9 @@ export const MODELOS: Record<string, { titulo: string; cota: string; bruto: () =
   orbi_juridico_termo: { titulo: "Termo de Tratamento de Dados Pessoais e Aceite de Riscos · Piloto de Captura de Documentos em Grupos de Negociação", cota: "Piloto", bruto: () => ORBI_JURIDICO_TERMO, marca: "orbi", semValor: true },
   orbi_imobiliaria: { titulo: "Contrato de Implantação, Licença de Uso e Suporte de Agente de IA para Imobiliária · Anexo I: Fase 1 (Atendimento e Qualificação)", cota: "Mensal", bruto: () => ORBI_IMOBILIARIA, marca: "orbi", renovacao: true },
   contrato_anfitriao: { titulo: "Contrato de Patrocínio e Cessão de Espaço", cota: "Anfitrião", bruto: () => ANFITRIAO_LOCAL },
+  termo_sabores: { titulo: "Termo de Compromisso de Patrocínio · Cota Sabores", cota: "Sabores", bruto: () => termo("termo_sabores") },
+  termo_ambientes: { titulo: "Termo de Compromisso de Patrocínio · Cota Ambientes", cota: "Ambientes", bruto: () => termo("termo_ambientes") },
+  termo_conexoes: { titulo: "Termo de Compromisso de Patrocínio · Cota Conexões", cota: "Conexões", bruto: () => termo("termo_conexoes") },
   termo_anfitriao: { titulo: "Termo de Compromisso de Patrocínio · Cota Anfitrião", cota: "Anfitrião", bruto: () => termo("termo_anfitriao") },
   termo_prato: { titulo: "Termo de Compromisso de Patrocínio · Cota Prato Principal", cota: "Prato Principal", bruto: () => termo("termo_prato") },
   termo_entrada: { titulo: "Termo de Compromisso de Patrocínio · Cota Entrada", cota: "Entrada", bruto: () => termo("termo_entrada") },
