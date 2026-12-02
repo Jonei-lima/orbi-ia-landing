@@ -466,5 +466,74 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
   </div>
 </div>
 
+<script>
+(function () {
+  var wrap = document.querySelector('.palco-wrap'), palco = document.getElementById('palco');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function escala() {
+    var sc = Math.min(1, wrap.clientWidth / 1600) || 1;
+    if (innerWidth > 1600) sc = innerWidth / 1600;
+    palco.style.transform = 'scale(' + sc + ')';
+    wrap.style.height = (palco.offsetHeight * sc) + 'px';
+  }
+  addEventListener('resize', escala); escala();
+
+  document.querySelectorAll('.pontos').forEach(function (g) {
+    for (var i = 0; i < +g.dataset.qtd; i++) g.appendChild(document.createElement('i'));
+  });
+  function finalizar() {
+    slides.forEach(function (sl) { sl.classList.add('ativo'); });
+    document.querySelectorAll('.cont').forEach(function (c) { c.textContent = (+c.dataset.alvo).toLocaleString('pt-BR'); c.dataset.feito = 1; });
+    document.querySelectorAll('.pontos i, .mesa-svg .cad').forEach(function (x) { x.classList.add('on'); });
+  }
+  addEventListener('beforeprint', finalizar);
+  if (window.matchMedia) { var mp = matchMedia('print'); if (mp.addEventListener) mp.addEventListener('change', function (e) { if (e.matches) finalizar(); }); }
+
+  function contar(el) {
+    if (el.dataset.feito) return; el.dataset.feito = 1;
+    var alvo = +el.dataset.alvo, t0 = performance.now(), dur = 1800;
+    if (calmo) { el.textContent = alvo.toLocaleString('pt-BR'); return; }
+    (function f(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(alvo * e).toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  function entrar(sl) {
+    if (sl.dataset.visto) return; sl.dataset.visto = 1;
+    sl.classList.add('ativo');
+    sl.querySelectorAll('.cont').forEach(contar);
+    sl.querySelectorAll('.pontos').forEach(function (g) {
+      var ps = g.querySelectorAll('i'), passo = 1600 / ps.length;
+      ps.forEach(function (p, i) { if (calmo) p.classList.add('on'); else setTimeout(function () { p.classList.add('on'); }, 500 + i * passo); });
+    });
+    sl.querySelectorAll('.mesa-svg .cad').forEach(function (c, i) { setTimeout(function () { c.classList.add('on'); }, calmo ? 0 : 700 + i * 260); });
+  }
+  var vids = document.querySelectorAll('.slide video');
+  if ('IntersectionObserver' in window && !calmo) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) entrar(e.target); }); }, { threshold: 0.25 });
+    slides.forEach(function (sl) { io.observe(sl); });
+    var iov = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: 0.3 });
+    vids.forEach(function (v) { iov.observe(v); });
+  } else { slides.forEach(entrar); }
+
+  var visor = document.getElementById('visor'), vv = document.getElementById('visorVideo'), ultimo = null;
+  function abrir(v, b) {
+    ultimo = b; v.pause();
+    vv.src = v.getAttribute('src'); vv.poster = v.getAttribute('poster') || ''; vv.muted = false; vv.currentTime = 0;
+    visor.hidden = false; document.body.style.overflow = 'hidden'; vv.play().catch(function () {});
+    document.getElementById('visorFechar').focus();
+  }
+  function fechar() {
+    vv.pause(); vv.removeAttribute('src'); vv.load(); visor.hidden = true; document.body.style.overflow = '';
+    if (ultimo) ultimo.focus();
+  }
+  document.querySelectorAll('.vid').forEach(function (f) {
+    var v = f.querySelector('video'), b = f.querySelector('.ampliar');
+    v.addEventListener('click', function () { abrir(v, b); }); b.addEventListener('click', function () { abrir(v, b); });
+  });
+  document.getElementById('visorFechar').addEventListener('click', fechar);
+  visor.addEventListener('click', function (e) { if (e.target === visor) fechar(); });
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !visor.hidden) fechar(); });
+})();
+</script>
 </body>
 </html>
