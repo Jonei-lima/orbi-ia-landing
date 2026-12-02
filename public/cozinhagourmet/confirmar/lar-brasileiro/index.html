@@ -1,0 +1,133 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segundo Episódio · Cozinha Gourmet</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Segundo Episódio · Cozinha Gourmet"><meta property="og:description" content="Confirme sua presença no Segundo Episódio, no showroom da Lar Brasileiro."><meta property="og:image" content="https://programacozinhagourmet.com.br/cozinhagourmet/confirmar/img/lar-risos.jpg">
+<meta name="theme-color" content="#F4EEDF">
+<link rel="icon" type="image/png" sizes="64x64" href="/cozinhagourmet/img/cg-favicon-64.png"><link rel="apple-touch-icon" href="/cozinhagourmet/img/cg-apple-touch.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{--bg:#F4EEDF;--ink:#0E2A1E;--muted:#5F6B5E;--gold:#9C7A35;--panel:#FFFDF8;--field:#FFFFFF;--line:rgba(14,42,30,.16);--err:#B4472F;--btn:#0E2A1E;--btn-ink:#F4EEDF;--hero-ink:#F4EEDF;--hero-muted:#E3DCC8;--veu:linear-gradient(180deg,rgba(14,42,30,.35) 0%,rgba(14,42,30,.15) 35%,rgba(14,42,30,.92) 100%);--pos:40% 30%;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239C7A35' stroke-width='1.6'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;min-height:100svh}
+.hero{position:relative;min-height:62svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero .foto{position:absolute;inset:0;background-size:cover;background-position:var(--pos,center)}
+.hero .veu{position:absolute;inset:0;background:var(--veu)}
+.hero .in{position:relative;width:100%;max-width:520px;margin:0 auto;padding:28px 22px 34px}
+.topo{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;max-width:520px;margin:0 auto}
+.topo img{display:block}
+.cg{height:54px;width:auto}
+main{max-width:520px;margin:0 auto;padding:6px 22px 40px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;line-height:1.04;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15.5px;line-height:1.55;margin:0}
+.hero h1{color:var(--hero-ink)}.hero .sub{color:var(--hero-muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:22px 0 8px;display:flex;gap:16px;align-items:center}
+.date{font-family:Fraunces,serif;font-weight:800;font-size:40px;line-height:.9;color:var(--gold);text-align:center;min-width:66px}
+.date small{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;color:var(--ink);margin-top:6px;font-weight:500}
+.card strong{display:block;font-family:Fraunces,serif;font-weight:600;font-size:16px}
+.card span{color:var(--muted);font-size:13.5px;line-height:1.4}
+.card a{color:var(--gold);font-size:13px}
+.intro{font-size:15px;line-height:1.55;color:var(--muted);margin:18px 0 4px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+label b{color:var(--ink);font-weight:600}
+input[type=text],input[type=tel],input[type=email],select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:16px;padding:13px 14px;outline:none}
+select{padding-right:40px;appearance:none;-webkit-appearance:none;background-image:var(--seta);background-repeat:no-repeat;background-position:right 16px center}
+input:focus,select:focus{border-color:var(--gold)}
+select:invalid{color:var(--muted)}option{color:#141D13;background:#fff}
+.req{color:var(--muted);font-weight:400}.erro{border-color:var(--err)!important}
+.check{display:flex;gap:10px;align-items:flex-start;margin:18px 0 6px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.check input{margin-top:2px;accent-color:var(--gold);width:18px;height:18px;flex:none}
+button{width:100%;margin-top:18px;background:var(--btn);color:var(--btn-ink);border:0;border-radius:999px;font:inherit;font-weight:700;font-size:16px;padding:15px;cursor:pointer}
+button[disabled]{opacity:.6}
+.alt{display:block;text-align:center;margin:14px auto 0;color:var(--muted);font-size:13px;background:none;border:0;padding:0;width:auto;text-decoration:underline;cursor:pointer;font-weight:400}
+.msg{margin-top:14px;font-size:14px;color:var(--err);text-align:center;min-height:1em}
+.hp{position:absolute;left:-9999px;opacity:0}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0 0}
+.done{text-align:center;padding-top:26px}.done h1{font-size:32px}
+.done .ok{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:8px auto 16px;color:var(--gold);font-size:30px}
+.done .card{text-align:left}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);opacity:.75;font-size:11px;margin-top:26px;line-height:1.5}
+.assina{display:flex;justify-content:center;align-items:center;gap:22px;margin:26px auto 0;opacity:.7}
+.assina img{height:24px;width:auto;display:block}
+.numero{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+.numero b{font-family:Fraunces,serif;font-weight:400;font-size:92px;line-height:.8;color:#C9A45C}
+.numero span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E3DCC8;line-height:1.5}
+.hero .eyebrow{color:#C9A45C}
+.fio{height:1px;background:rgba(244,238,223,.35);margin:16px 0 14px}</style></head><body>
+<header class="hero"><div class="foto" style="background-image:url('/cozinhagourmet/confirmar/img/lar-risos.jpg')"></div><div class="veu"></div>
+<div class="topo"><img class="cg" src="/cozinhagourmet/img/cg-logo.png" alt="Cozinha Gourmet"></div>
+<div class="in">
+<div class="numero"><b>2</b><span>Segundo episódio<br>Showroom Lar Brasileiro</span></div>
+<div class="fio"></div>
+<h1>A segunda mesa está posta.</h1>
+<p class="sub">A primeira noite lotou a casa. O <b>Cozinha Gourmet</b> volta ao showroom da <b>Lar Brasileiro</b> para o segundo episódio da temporada.</p>
+</div></header>
+<main>
+
+<section id="form-wrap">
+<div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div>
+<p class="intro">O jantar é só para convidados. Confirme seus dados para garantir o seu lugar.</p>
+<form id="f" novalidate>
+<input class="hp" type="text" name="site" tabindex="-1" autocomplete="off">
+<label for="nome"><b>Nome completo</b> <span class="req">(obrigatório)</span></label><input id="nome" name="nome" type="text" autocomplete="name" required>
+<label for="instagram"><b>Instagram</b> <span class="req">(obrigatório)</span></label><input id="instagram" name="instagram" type="text" placeholder="@seuperfil" autocapitalize="none" required>
+<label for="perfil"><b>Você é</b> <span class="req">(obrigatório)</span></label><select id="perfil" name="perfil" required><option value="" selected disabled>Selecione</option><option value="arquiteto">Arquiteto(a)</option><option value="designer_interiores">Designer de interiores</option><option value="decorador">Decorador(a)</option><option value="paisagista">Paisagista</option><option value="engenheiro">Engenheiro(a)</option><option value="construtora">Construtora ou incorporadora</option><option value="imobiliaria">Imobiliária ou corretor(a)</option><option value="empresario">Empresário(a)</option><option value="patrocinador">Patrocinador</option><option value="influenciador">Influenciador(a)</option><option value="imprensa">Imprensa</option><option value="chef">Chef</option><option value="fornecedor">Fornecedor ou parceiro</option><option value="equipe">Equipe do projeto</option><option value="acompanhante">Acompanhante de convidado</option><option value="outro">Outro</option></select>
+<div id="outro-wrap" class="hidden"><label for="perfil_outro"><b>Qual?</b> <span class="req">(obrigatório)</span></label><input id="perfil_outro" name="perfil_outro" type="text" maxlength="60"></div>
+<label for="whatsapp"><b>WhatsApp</b> com DDD <span class="req">(obrigatório)</span></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" placeholder="(19) 99999-9999" autocomplete="tel" required>
+<label for="email"><b>E-mail</b> (opcional)</label><input id="email" name="email" type="email" autocomplete="email">
+<label for="restricao"><b>Restrição alimentar ou alergia</b> <span class="req">(obrigatório)</span></label><select id="restricao" name="restricao"><option value="" selected disabled>Selecione</option><option value="nenhuma">Nenhuma</option><option value="celiaco">Doença celíaca (sem glúten)</option><option value="lactose">Intolerância à lactose</option><option value="frutos_do_mar">Alergia a frutos do mar</option><option value="amendoim_castanhas">Alergia a amendoim ou castanhas</option><option value="vegetariano">Vegetariano(a)</option><option value="vegano">Vegano(a)</option><option value="outra">Outra</option></select>
+<p class="hint">O cardápio é único, definido pelo chef e servido igual para todos, sem substituições. A informação é só para a organização saber.</p>
+<label for="restricao_obs"><b>Observação</b> <span class="req" id="obs-req">(opcional)</span></label><input id="restricao_obs" name="restricao_obs" type="text" maxlength="200" placeholder="Ex.: não como camarão, alergia a corante">
+<label class="check"><input type="checkbox" name="consentimento" required><span>Autorizo o <b>Cozinha Gourmet</b> a guardar meus dados para contato sobre o evento, conforme a LGPD, e a usar minha imagem e voz nos conteúdos gravados no jantar e publicados na websérie do programa.</span></label>
+<button id="go" type="submit">Confirmar presença</button>
+<button class="alt" id="nao" type="button">Não poderei ir</button>
+<p class="msg" id="msg"></p>
+</form>
+</section>
+<section id="ok" class="done hidden"><div class="ok">✓</div><h1 id="okt">Presença confirmada.</h1><p class="sub" id="oks">Enviamos a confirmação no seu WhatsApp. Na chegada, leia o QR Code da recepção para registrar sua entrada.</p><div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div></section>
+<footer>Cozinha Gourmet · Seus dados são usados apenas para a comunicação deste evento.</footer>
+<div class="assina"><img src="/cozinhagourmet/img/nexo.png" alt="Agência Nexo"><img src="/cozinhagourmet/img/orbi-ia.png" alt="ORBI IA"></div>
+
+</main><script>
+const qs=new URLSearchParams(location.search);const EV='ep2-lar';
+addEventListener('DOMContentLoaded',()=>{const pv=qs.get('p');const sel=document.getElementById('perfil');if(pv&&sel&&[...sel.options].some(o=>o.value===pv)){sel.value=pv;sel.dispatchEvent(new Event('change'))}});
+function masc(el){el.addEventListener('input',()=>{let d=el.value.replace(/\D/g,'').slice(0,11);if(d.length>6)el.value=`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;else if(d.length>2)el.value=`(${d.slice(0,2)}) ${d.slice(2)}`;else el.value=d;});}
+</script>
+<script>
+const f=document.getElementById('f'),msg=document.getElementById('msg');const pf=document.getElementById('perfil'),ow=document.getElementById('outro-wrap');pf.addEventListener('change',()=>ow.classList.toggle('hidden',pf.value!=='outro'));const rs=document.getElementById('restricao');rs.addEventListener('change',()=>{document.getElementById('obs-req').textContent=rs.value==='outra'?'(obrigatório)':'(opcional)'});
+masc(document.getElementById('whatsapp'));
+const w=qs.get('w');if(w){let d=w.replace(/\D/g,'');if(d.startsWith('55'))d=d.slice(2);const el=document.getElementById('whatsapp');el.value=d;el.dispatchEvent(new Event('input'));}
+async function enviar(status){
+ msg.textContent='';const fd=Object.fromEntries(new FormData(f));fd.consentimento=f.consentimento.checked;fd.evento=EV;fd.status=status;
+ const falta=[];document.querySelectorAll('.erro').forEach(el=>el.classList.remove('erro'));
+ const marca=(id,nome)=>{document.getElementById(id).classList.add('erro');falta.push(nome)};
+ if(!fd.nome.trim())marca('nome','nome');
+ if(!fd.instagram.trim())marca('instagram','Instagram');
+ if(!fd.perfil)marca('perfil','o que você é');
+ else if(fd.perfil==='outro'&&!fd.perfil_outro.trim())marca('perfil_outro','qual é o seu perfil');
+ if(fd.whatsapp.replace(/\D/g,'').length<10)marca('whatsapp','WhatsApp com DDD');
+ if(status!=='recusado'){if(!fd.restricao)marca('restricao','restrição alimentar (ou "Nenhuma")');else if(fd.restricao==='outra'&&!fd.restricao_obs.trim())marca('restricao_obs','qual é a restrição');}
+ if(falta.length){msg.textContent='Falta preencher: '+falta.join(', ')+'.';return}
+ if(!fd.consentimento){msg.textContent='Para continuar, marque a autorização.';return}
+ const b=document.getElementById('go');b.disabled=true;b.textContent='Enviando...';
+ try{const r=await fetch('/api/cg/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'Erro');
+  document.getElementById('form-wrap').classList.add('hidden');document.getElementById('ok').classList.remove('hidden');
+  if(status==='recusado'){document.getElementById('okt').textContent='Obrigado por avisar, '+j.nome+'.';document.getElementById('oks').textContent='Sentiremos sua falta no segundo episódio. Vamos te avisar sobre os próximos jantares.';}
+  else if(j.status==='lista_espera'){document.querySelector('#ok .ok').textContent='…';document.getElementById('okt').textContent='Obrigado pelo interesse, '+j.nome+'.';document.getElementById('oks').textContent=j.aviso||'Os lugares deste jantar acabaram. A Clara vai te perguntar no WhatsApp se você quer ser avisado(a) caso alguém desista.';}
+  else document.getElementById('okt').textContent='Presença confirmada, '+j.nome+'. Até o segundo episódio.';
+  scrollTo(0,0);
+ }catch(e){msg.textContent=e.message;b.disabled=false;b.textContent='Confirmar presença'}
+}
+f.addEventListener('submit',e=>{e.preventDefault();enviar('confirmado')});
+document.getElementById('nao').addEventListener('click',()=>enviar('recusado'));
+</script><script>
+(function(){const M=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],W=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+fetch('/api/cg/rsvp?e='+encodeURIComponent(EV)).then(r=>r.ok?r.json():null).then(j=>{const cards=document.querySelectorAll('.card.ev');
+if(!j||!j.evento){cards.forEach(c=>c.remove());return}const e=j.evento;
+const d=new Date(new Date(e.data_hora).toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0');
+cards.forEach(c=>{c.querySelector('.ev-d').textContent=d.getDate();c.querySelector('.ev-w').textContent=M[d.getMonth()]+' · '+W[d.getDay()];
+c.querySelector('.ev-t').textContent=hh+' · '+e.local;c.querySelector('.ev-e').textContent=e.endereco||'';
+const a=c.querySelector('.ev-m');if(e.maps_url)a.href=e.maps_url;else a.remove();c.style.visibility='visible'});}).catch(()=>document.querySelectorAll('.card.ev').forEach(c=>c.remove()));})();
+</script>
+</body></html>
