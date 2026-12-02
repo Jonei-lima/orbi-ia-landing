@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#F4EEDF">
 <link rel="icon" type="image/png" sizes="64x64" href="/cozinhagourmet/img/cg-favicon-64.png"><link rel="apple-touch-icon" href="/cozinhagourmet/img/cg-apple-touch.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<style>:root{--bg:#F4EEDF;--ink:#0E2A1E;--muted:#5F6B5E;--gold:#9C7A35;--panel:#FFFDF8;--field:#FFFFFF;--line:rgba(14,42,30,.16);--err:#B4472F;--btn:#0E2A1E;--btn-ink:#F4EEDF;--hero-ink:#F4EEDF;--hero-muted:#E3DCC8;--veu:linear-gradient(180deg,rgba(14,42,30,.35) 0%,rgba(14,42,30,.15) 35%,rgba(14,42,30,.92) 100%);--pos:40% 30%;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239C7A35' stroke-width='1.6'/%3E%3C/svg%3E")}
+<style>:root{--bg:#F4EEDF;--ink:#0E2A1E;--muted:#5F6B5E;--gold:#9C7A35;--panel:#FFFDF8;--field:#FFFFFF;--line:rgba(14,42,30,.16);--err:#B4472F;--btn:#0E2A1E;--btn-ink:#F4EEDF;--faixa:#0E2A1E;--hero-ink:#F4EEDF;--hero-muted:#E3DCC8;--veu:linear-gradient(180deg,rgba(14,42,30,.35) 0%,rgba(14,42,30,.15) 35%,rgba(14,42,30,.92) 100%);--pos:40% 30%;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239C7A35' stroke-width='1.6'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;min-height:100svh}
 .hero{position:relative;min-height:62svh;display:flex;align-items:flex-end;overflow:hidden}
@@ -45,9 +45,12 @@ button[disabled]{opacity:.6}
 .done .ok{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:8px auto 16px;color:var(--gold);font-size:30px}
 .done .card{text-align:left}
 .hidden{display:none}
+.qrbox{background:#fff;border-radius:16px;padding:16px;margin:18px auto 4px;max-width:280px;display:flex;flex-direction:column;align-items:center;gap:8px}.qrbox img{width:240px;height:240px;display:block}.qrbox small{color:#5F6B5E;font-size:12px}.qrbox.hidden{display:none}
 footer{text-align:center;color:var(--muted);opacity:.75;font-size:11px;margin-top:26px;line-height:1.5}
-.assina{display:flex;justify-content:center;align-items:center;gap:22px;margin:26px auto 0;opacity:.7}
-.assina img{height:24px;width:auto;display:block}
+.faixa{background:var(--faixa);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;padding:22px 20px calc(22px + env(safe-area-inset-bottom));margin-top:10px}
+.faixa span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,238,223,.6)}
+.faixa img{height:26px;width:auto;display:block}
+.faixa i{width:1px;height:22px;background:rgba(244,238,223,.25);margin:0 8px}
 .numero{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
 .numero b{font-family:Fraunces,serif;font-weight:400;font-size:92px;line-height:.8;color:#C9A45C}
 .numero span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E3DCC8;line-height:1.5}
@@ -83,11 +86,11 @@ footer{text-align:center;color:var(--muted);opacity:.75;font-size:11px;margin-to
 <p class="msg" id="msg"></p>
 </form>
 </section>
-<section id="ok" class="done hidden"><div class="ok">✓</div><h1 id="okt">Presença confirmada.</h1><p class="sub" id="oks">Enviamos a confirmação no seu WhatsApp. Na chegada, leia o QR Code da recepção para registrar sua entrada.</p><div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div></section>
+<section id="ok" class="done hidden"><div class="ok">✓</div><h1 id="okt">Presença confirmada.</h1><p class="sub" id="oks">Este é o seu <b>QR Code de entrada</b>. Também mandamos no seu WhatsApp. No dia, é só mostrar na recepção.</p><div id="qrbox" class="qrbox hidden"><img alt="Seu QR Code de entrada" width="240" height="240"><small>Tire um print desta tela, se preferir.</small></div><div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div></section>
 <footer>Cozinha Gourmet · Seus dados são usados apenas para a comunicação deste evento.</footer>
-<div class="assina"><img src="/cozinhagourmet/img/nexo.png" alt="Agência Nexo"><img src="/cozinhagourmet/img/orbi-ia.png" alt="ORBI IA"></div>
 
-</main><script>
+</main>
+<div class="faixa"><span>Um projeto da</span><img src="/cozinhagourmet/img/nexo.png" alt="Agência Nexo"><i></i><span>Desenvolvido por</span><img src="/cozinhagourmet/img/orbi-ia.png" alt="ORBI IA"></div><script>
 const qs=new URLSearchParams(location.search);const EV='ep2-lar';
 addEventListener('DOMContentLoaded',()=>{const pv=qs.get('p');const sel=document.getElementById('perfil');if(pv&&sel&&[...sel.options].some(o=>o.value===pv)){sel.value=pv;sel.dispatchEvent(new Event('change'))}});
 function masc(el){el.addEventListener('input',()=>{let d=el.value.replace(/\D/g,'').slice(0,11);if(d.length>6)el.value=`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;else if(d.length>2)el.value=`(${d.slice(0,2)}) ${d.slice(2)}`;else el.value=d;});}
@@ -115,7 +118,8 @@ async function enviar(status){
   if(status==='recusado'){document.getElementById('okt').textContent='Obrigado por avisar, '+j.nome+'.';document.getElementById('oks').textContent='Sentiremos sua falta no segundo episódio. Vamos te avisar sobre os próximos jantares.';}
   else if(j.status==='lista_espera'){document.querySelector('#ok .ok').textContent='…';document.getElementById('okt').textContent='Obrigado pelo interesse, '+j.nome+'.';document.getElementById('oks').textContent=j.aviso||'Os lugares deste jantar acabaram. A Clara vai te perguntar no WhatsApp se você quer ser avisado(a) caso alguém desista.';}
   else document.getElementById('okt').textContent='Presença confirmada, '+j.nome+'. Até o segundo episódio.';
-  scrollTo(0,0);
+  if(j.qr&&status!=='recusado'){const q=document.getElementById('qrbox');q.querySelector('img').src='/api/cg/qr?t='+encodeURIComponent(j.qr);q.classList.remove('hidden');}
+  if(j.qr&&status!=='recusado'){const q=document.getElementById('qrbox');q.querySelector('img').src='/api/cg/qr?t='+encodeURIComponent(j.qr);q.classList.remove('hidden');}document.getElementById('ok').scrollIntoView({block:'start'});
  }catch(e){msg.textContent=e.message;b.disabled=false;b.textContent='Confirmar presença'}
 }
 f.addEventListener('submit',e=>{e.preventDefault();enviar('confirmado')});

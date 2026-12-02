@@ -1,3 +1,5 @@
+import { createHmac, timingSafeEqual } from "crypto";
+import QRCode from "qrcode";
 import { createClient } from "@supabase/supabase-js";
 
 export const supabase = createClient(
@@ -99,4 +101,44 @@ const RESTRICOES: Record<string, string> = {
 export function restricaoDe(raw: unknown): string | null {
   const v = String(raw || "");
   return RESTRICOES[v] && v !== "nenhuma" ? RESTRICOES[v] : null;
+}
+
+// ---- QR Code de entrada (assinado; não precisa de coluna nova no banco) ----
+
+function qrSegredo() {
+  return process.env.CG_QR_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+}
+export function qrToken(slug: string, whatsapp: string) {
+  const sig = createHmac("sha256", qrSegredo()).update(`${slug}:${whatsapp}`).digest("base64url").slice(0, 16);
+  return `CG1.${slug}.${whatsapp}.${sig}`;
+}
+export function qrLer(raw: string): { slug: string; whatsapp: string } | null {
+  const t = String(raw || "").trim();
+  const m = /^CG1\.([a-z0-9-]{1,40})\.(\d{12,13})\.([A-Za-z0-9_-]{16})$/.exec(t);
+  if (!m) return null;
+  const a = Buffer.from(qrToken(m[1], m[2])), b = Buffer.from(t);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  return { slug: m[1], whatsapp: m[2] };
+}
+export async function qrPng(token: string) {
+  return QRCode.toBuffer(token, { type: "png", width: 720, margin: 2, errorCorrectionLevel: "M", color: { dark: "#0E2A1EFF", light: "#FFFFFFFF" } });
+}
+
+// Envia uma imagem (PNG) pela instância da Clara
+export async function sendWhatsImagem(number: string, png: Buffer, caption: string) {
+  const url = process.env.EVOLUTION_URL;
+  const key = process.env.EVOLUTION_API_KEY;
+  const inst = process.env.CG_EVOLUTION_INSTANCE;
+  if (!url || !key || !inst) return;
+  try {
+    const r = await fetch(`${url}/message/sendMedia/${inst}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: key },
+      body: JSON.stringify({ number, mediatype: "image", mimetype: "image/png", fileName: "qrcode-cozinha-gourmet.png", caption, media: png.toString("base64") }),
+    });
+    if (!r.ok) { console.error("CG sendWhatsImagem falhou", number, r.status, (await r.text()).slice(0, 300)); return; }
+    await supabase.from("cg_mensagens").insert({ whatsapp: number, direcao: "out", tipo: "imagem", conteudo: caption });
+  } catch (e) {
+    console.error("CG sendWhatsImagem", e);
+  }
 }

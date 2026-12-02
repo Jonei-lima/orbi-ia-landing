@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase, whatsBR, insta, getEvento, sendWhats, quando, perfilDe, semColunaPerfil, restricaoDe } from "../_lib";
+import { supabase, whatsBR, insta, getEvento, sendWhats, quando, perfilDe, semColunaPerfil, restricaoDe, qrToken, qrPng, sendWhatsImagem } from "../_lib";
 
 // Grupos com limite de lugares por jantar (o limite vem do banco)
 const GRUPOS: Record<string, string> = { profissionais: "profissionais de arquitetura, design e engenharia", influenciadores: "influenciadores" };
@@ -80,8 +80,10 @@ export async function POST(req: Request) {
     if (statusFinal === "confirmado") {
       await sendWhats(
         whatsapp,
-        `Oi, ${primeiro}! Aqui é a Clara, do *Projeto Cozinha Gourmet*. Sua presença está confirmada.\n\n${quando(evento.data_hora)}\n${evento.local} · ${evento.endereco}\n${evento.maps_url || ""}\n\nTraje: esporte fino. Na chegada, é só ler o QR Code da recepção para registrar sua entrada.\n\nSalve este número: é por aqui que mando os lembretes. E siga o programa no Instagram para acompanhar os bastidores: instagram.com/programacozinhagourmet\n\nTe esperamos!`
+        `Oi, ${primeiro}! Aqui é a Clara, do *Projeto Cozinha Gourmet*. Sua presença está confirmada.\n\n${quando(evento.data_hora)}\n${evento.local} · ${evento.endereco}\n${evento.maps_url || ""}\n\nTraje: esporte fino. Logo abaixo vai o seu *QR Code de entrada*: no dia, é só mostrar na recepção.\n\nSalve este número: é por aqui que mando os lembretes. E siga o programa no Instagram para acompanhar os bastidores: instagram.com/programacozinhagourmet\n\nTe esperamos!`
       );
+      await sendWhatsImagem(whatsapp, await qrPng(qrToken(evento.slug, whatsapp)),
+        `${primeiro}, este é o seu QR Code de entrada do *Cozinha Gourmet*. Mostre na recepção no dia do jantar.`);
     } else if (statusFinal === "lista_espera") {
       await sendWhats(whatsapp, textoEspera(primeiro, quando(evento.data_hora), motivo, limite));
     }
@@ -97,7 +99,8 @@ export async function POST(req: Request) {
     const aviso = statusFinal === "lista_espera" && GRUPOS[motivo || ""]
       ? `Este jantar tem ${limite} lugares para ${GRUPOS[motivo || ""]}, e eles já foram preenchidos. A Clara vai te perguntar no WhatsApp se você quer ser avisado(a) caso alguém desista.`
       : undefined;
-    return NextResponse.json({ ok: true, nome: primeiro, status: statusFinal, aviso });
+    const qr = statusFinal === "confirmado" ? qrToken(evento.slug, whatsapp) : undefined;
+    return NextResponse.json({ ok: true, nome: primeiro, status: statusFinal, aviso, qr });
   } catch (e) {
     console.error("CG rsvp", e);
     return NextResponse.json({ ok: false, error: "Não foi possível salvar agora. Tente de novo em instantes." }, { status: 500 });

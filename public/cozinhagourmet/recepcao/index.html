@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recepção · Cozinha Gourmet</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0E2A1E">
+<link rel="icon" type="image/png" sizes="64x64" href="/cozinhagourmet/img/cg-favicon-64.png"><link rel="apple-touch-icon" href="/cozinhagourmet/img/cg-apple-touch.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0B1F16;color:#F4EEDF;font-family:Manrope,system-ui,-apple-system,sans-serif}
+.app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#0E2A1E;border-bottom:1px solid rgba(244,238,223,.12)}
+header img{height:34px}
+.cont{font-size:13px;color:#C9A45C;text-align:right;line-height:1.3}.cont b{display:block;font-size:22px;color:#F4EEDF}
+.cam{position:relative;flex:1;overflow:hidden;background:#000}
+video{width:100%;height:100%;object-fit:cover}
+.mira{position:absolute;left:50%;top:50%;width:min(68vw,320px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);border:3px solid #C9A45C}
+.dica{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:15px;color:#F4EEDF;text-shadow:0 1px 6px #000}
+.iniciar{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:#0B1F16}
+.iniciar h1{font-size:26px;margin:0 0 10px;font-weight:700}.iniciar p{color:#B5B8A3;font-size:15px;line-height:1.5;margin:0 0 22px}
+button{background:#C9A45C;color:#0B1F16;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:17px;padding:16px 26px;cursor:pointer}
+.res{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;gap:10px}
+.res.on{display:flex}
+.res.ok{background:#14532D}.res.repete{background:#7A5A12}.res.erro{background:#7F1D1D}
+.res .ic{width:92px;height:92px;border-radius:50%;border:3px solid rgba(255,255,255,.85);display:grid;place-items:center;font-size:48px;margin-bottom:6px}
+.res h2{font-size:32px;margin:0;line-height:1.15}.res .p{font-size:17px;opacity:.9}
+.tag{display:inline-block;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;margin-top:6px}
+.tag.rest{background:#F4EEDF;color:#0B1F16}.tag.ng{background:#fff;color:#B91C1C}
+.res button{margin-top:18px;background:#F4EEDF}
+footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0E2A1E;text-align:center;font-size:13px}
+footer a{color:#B5B8A3}
+</style></head><body><div class="app">
+<header><img src="/cozinhagourmet/img/cg-logo.png" alt="Cozinha Gourmet"><div class="cont"><b id="n">–</b>presentes</div></header>
+<div class="cam">
+  <video id="v" playsinline muted></video>
+  <div class="mira"></div><div class="dica">Aponte para o QR Code do convidado</div>
+  <div class="iniciar" id="ini"><div><h1>Recepção do jantar</h1><p>Leia o QR Code que o convidado recebeu no WhatsApp. A entrada fica registrada na hora.</p><button id="go">Abrir câmera</button><p id="camerr" style="color:#F2A38F;margin-top:16px"></p></div></div>
+  <div class="res" id="res"><div class="ic" id="ic">✓</div><h2 id="rn"></h2><div class="p" id="rp"></div><div id="rt"></div><button id="prox">Próximo convidado</button></div>
+</div>
+<footer>Convidado sem QR Code? <a href="/checkin">Fazer o check-in pelo cadastro</a></footer>
+</div>
+<script src="/cozinhagourmet/recepcao/jsQR.js"></script>
+<script>
+const v=document.getElementById('v'),res=document.getElementById('res');let ocupado=false,ultimo='',ultimoEm=0,det=null;
+const c=document.createElement('canvas'),cx=c.getContext('2d',{willReadFrequently:true});
+const PERFIL={arquiteto:'Arquiteto(a)',designer_interiores:'Designer de interiores',decorador:'Decorador(a)',paisagista:'Paisagista',engenheiro:'Engenheiro(a)',construtora:'Construtora',imobiliaria:'Imobiliária',empresario:'Empresário(a)',patrocinador:'Patrocinador',influenciador:'Influenciador(a)',imprensa:'Imprensa',chef:'Chef',fornecedor:'Fornecedor',equipe:'Equipe',acompanhante:'Acompanhante'};
+const REST={celiaco:'Sem glúten',lactose:'Sem lactose',frutos_do_mar:'Alergia a frutos do mar',amendoim_castanhas:'Alergia a amendoim/castanhas',vegetariano:'Vegetariano(a)',vegano:'Vegano(a)',outra:'Restrição'};
+function bip(ok){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?880:220;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+(ok?.15:.4));}catch(e){} if(navigator.vibrate)navigator.vibrate(ok?80:[80,60,80]);}
+function mostra(tipo,ic,nome,p,tags){res.className='res on '+tipo;document.getElementById('ic').textContent=ic;document.getElementById('rn').textContent=nome;document.getElementById('rp').textContent=p;document.getElementById('rt').innerHTML=tags||'';}
+document.getElementById('prox').onclick=()=>{res.className='res';ocupado=false;};
+async function registrar(t){
+  ocupado=true;
+  try{const r=await fetch('/api/cg/recepcao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t})});const j=await r.json();
+    if(!j.ok){bip(false);mostra('erro','!','Não reconhecido',j.error||'Tente de novo.');return}
+    if(j.presentes!=null)document.getElementById('n').textContent=j.presentes;
+    let tags='';
+    if(j.restricao&&j.restricao!=='nenhuma')tags+='<span class="tag rest">'+(REST[j.restricao]||j.restricao)+(j.restricao_obs?' · '+j.restricao_obs.replace(/</g,''):'')+'</span> ';
+    if(j.semImagem)tags+='<span class="tag ng">NÃO GRAVAR</span>';
+    const linha=[PERFIL[j.perfil]||'',j.instagram||''].filter(Boolean).join(' · ');
+    if(j.jaEntrou){const h=new Date(j.jaEntrou).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});bip(true);mostra('repete','↺',j.nome,'Já tinha entrado às '+h+(linha?' · '+linha:''),tags);}
+    else{bip(true);mostra('ok','✓','Bem-vindo(a), '+j.nome.split(' ')[0]+'!',(linha?linha+' · ':'')+'entrada registrada',tags);}
+    setTimeout(()=>{if(res.classList.contains('on')&&!res.classList.contains('erro')){res.className='res';ocupado=false;}},4000);
+  }catch(e){bip(false);mostra('erro','!','Sem conexão','Confira a internet e leia de novo.');}
+}
+function loop(){
+  if(!ocupado&&v.readyState>=2){
+    const w=640,h=Math.round(v.videoHeight*640/v.videoWidth)||480;c.width=w;c.height=h;cx.drawImage(v,0,0,w,h);
+    const lido=(t)=>{if(!t||!t.startsWith('CG1.'))return; if(t===ultimo&&Date.now()-ultimoEm<6000)return; ultimo=t;ultimoEm=Date.now();registrar(t);};
+    if(det){det.detect(c).then(a=>{if(a[0])lido(a[0].rawValue)}).catch(()=>{});}
+    else{const d=cx.getImageData(0,0,w,h);const q=jsQR(d.data,w,h,{inversionAttempts:'dontInvert'});if(q)lido(q.data);}
+  }
+  setTimeout(()=>requestAnimationFrame(loop),120);
+}
+document.getElementById('go').onclick=async()=>{
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});v.srcObject=s;await v.play();
+    if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']});}catch(e){}}
+    document.getElementById('ini').style.display='none';loop();
+  }catch(e){document.getElementById('camerr').textContent='Não consegui abrir a câmera. Permita o acesso à câmera nas configurações do navegador e tente de novo.';}
+};
+</script></body></html>

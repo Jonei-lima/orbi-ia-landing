@@ -34,6 +34,7 @@ button[disabled]{opacity:.6}
 .done{text-align:center;padding-top:10px}
 .done .ok{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:8px auto 16px;color:var(--gold);font-size:30px}
 .hidden{display:none}
+.qrbox{background:#fff;border-radius:16px;padding:16px;margin:18px auto 4px;max-width:280px;display:flex;flex-direction:column;align-items:center;gap:8px}.qrbox img{width:240px;height:240px;display:block}.qrbox small{color:#5F6B5E;font-size:12px}.qrbox.hidden{display:none}
 .orbi{display:flex;flex-direction:column;align-items:center;gap:6px;margin:30px auto 8px;text-decoration:none;color:rgba(239,231,215,.5);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;transition:opacity .2s}.orbi:hover{opacity:1}.orbi img{height:24px;width:auto;display:block}.orbi small{font-size:10.5px;letter-spacing:.02em;text-transform:none;color:rgba(239,231,215,.45)}
 .nexo{display:flex;align-items:center;justify-content:center;gap:10px;margin:-10px auto 22px;color:rgba(239,231,215,.55);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.nexo img{height:26px;width:auto;display:block}
 .hint{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0 0}
@@ -64,7 +65,7 @@ footer{text-align:center;color:rgba(239,231,215,.4);font-size:11px;margin-top:26
 <p class="msg" id="msg"></p>
 </form>
 </section>
-<section id="ok" class="done hidden"><div class="ok">✓</div><h1 id="okt">Presença confirmada.</h1><p class="sub" id="oks">Enviamos a confirmação no seu WhatsApp. Na chegada, leia o QR Code da recepção para registrar sua entrada.</p><div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div></section>
+<section id="ok" class="done hidden"><div class="ok">✓</div><h1 id="okt">Presença confirmada.</h1><p class="sub" id="oks">Este é o seu <b>QR Code de entrada</b>. Também mandamos no seu WhatsApp. No dia, é só mostrar na recepção.</p><div id="qrbox" class="qrbox hidden"><img alt="Seu QR Code de entrada" width="240" height="240"><small>Tire um print desta tela, se preferir.</small></div><div class="card ev" style="visibility:hidden"><div class="date"><b class="ev-d"></b><small class="ev-w"></small></div><div><strong class="ev-t"></strong><span class="ev-e"></span><br><a class="ev-m" href="#" target="_blank" rel="noopener">Ver no mapa</a></div></div></section>
 <footer>Cozinha Gourmet · Seus dados são usados apenas para a comunicação deste evento.</footer>
 <a class="orbi" href="https://www.agenteorbiia.com" target="_blank" rel="noopener"><span>Desenvolvido por</span><img src="/cozinhagourmet/img/orbi-ia.png" alt="ORBI IA"><small>Automação de agentes de IA</small></a>
 
@@ -96,6 +97,7 @@ async function enviar(status){
   if(status==='recusado'){document.getElementById('okt').textContent='Obrigado por avisar, '+j.nome+'.';document.getElementById('oks').textContent='Sentiremos sua falta. Vamos te avisar sobre os próximos jantares.';}
   else if(j.status==='lista_espera'){document.querySelector('#ok .ok').textContent='…';document.getElementById('okt').textContent='Obrigado pelo interesse, '+j.nome+'.';document.getElementById('oks').textContent=j.aviso||'Os lugares deste jantar acabaram. A Clara vai te perguntar no WhatsApp se você quer ser avisado(a) caso alguém desista.';}
   else document.getElementById('okt').textContent='Presença confirmada, '+j.nome+'.';
+  if(j.qr&&status!=='recusado'){const q=document.getElementById('qrbox');q.querySelector('img').src='/api/cg/qr?t='+encodeURIComponent(j.qr);q.classList.remove('hidden');}
   scrollTo(0,0);
  }catch(e){msg.textContent=e.message;b.disabled=false;b.textContent='Confirmar presença'}
 }

@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
       { source: "/favicon.ico", has: cg, destination: "/cozinhagourmet/favicon.ico" },
       { source: "/fotos", has: cg, destination: "/cozinhagourmet/fotos/index.html" },
       { source: "/checkin", has: cg, destination: "/cozinhagourmet/checkin/index.html" },
+      { source: "/recepcao", has: cg, destination: "/cozinhagourmet/recepcao/index.html" },
       { source: "/confirmar", has: cg, destination: "/cozinhagourmet/confirmar/index.html" },
       { source: "/confirmar/lar-brasileiro", has: cg, destination: "/cozinhagourmet/confirmar/lar-brasileiro/index.html" },
       { source: "/confirmar/vini", has: cg, destination: "/cozinhagourmet/confirmar/vini/index.html" },
