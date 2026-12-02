@@ -276,6 +276,17 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
 .portao input:focus { outline: 2px solid var(--dourado); outline-offset: 2px; }
 .portao button { font: inherit; font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; padding: 14px; border: 0; background: var(--dourado); color: var(--noite); cursor: pointer; }
 .portao .erro { min-height: 1.4em; color: #E7A08A; font-size: 14px; }
+
+/* GoodBom */
+.capa .parceiro { position: absolute; top: 70px; right: 110px; display: flex; align-items: center; gap: 22px; }
+.capa .parceiro span { font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--dourado); }
+.selo-gb { justify-self: start; background: #fff; border-radius: 22px; padding: 14px; display: inline-flex; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.selo-gb img { display: block; height: 120px; width: auto; }
+.expansao .foto .bg { background-position: center 40%; }
+.expansao .selo-gb img { height: 150px; }
+.expansao .lojas { display: grid; grid-template-columns: 1fr; }
+.expansao .lojas img { width: 100%; height: 190px; object-fit: cover; border-radius: 6px; }
+
 </style>
 </head>
 <body>
@@ -285,10 +296,11 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
   <div class="bg" style="background-image:url('img/prato.jpg')"></div>
   <div class="veu"></div>
   <img class="logo e e1" src="/cozinhagourmet/goodbom/img/cozinha-logo.png" alt="Cozinha Gourmet">
+  <div class="parceiro e e2"><span>com</span><div class="selo-gb"><img src="/cozinhagourmet/goodbom/img/goodbom-logo.png" alt="GoodBom"></div></div>
   <div class="meio">
-    <div class="rot e e2">Proposta para o GoodBom</div>
+    <div class="rot e e2">Um convite ao GoodBom</div>
     <h1 class="e e3">A primeira mesa já foi servida.</h1>
-    <p class="sub e e4">Em novembro ficou em cima. Agora não precisa ficar.</p>
+    <p class="sub e e4">O GoodBom está crescendo. O Cozinha Gourmet também.</p>
   </div>
 </section>
 <section class="slide" aria-label="A noite de 18 de novembro">
@@ -352,12 +364,23 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
     </div>
   </div></div>
 </section>
+<section class="slide expansao" aria-label="GoodBom em expansão">
+  <div class="papel">
+    <div class="foto"><div class="bg" style="background-image:url('img/goodbom-fachada.jpg')"></div></div>
+    <div class="txt">
+      <div class="selo-gb e e1"><img src="/cozinhagourmet/goodbom/img/goodbom-logo.png" alt="GoodBom"></div>
+      <h2 class="e e2">Uma rede que não para de abrir portas.</h2>
+      <p class="apoio e e3" style="font-size:24px;line-height:1.55;color:#D2C9B1">O GoodBom está em expansão, com novas lojas chegando na região. O Cozinha Gourmet leva a marca para dentro dos showrooms, das mesas e das conversas de quem mora e decide nessas cidades.</p>
+      <p class="apoio e e4" style="font-size:24px;color:var(--creme)">Cada loja nova ganha vizinhos. O programa apresenta o GoodBom a eles.</p>
+    </div>
+  </div>
+</section>
 <section class="slide" aria-label="O lugar do GoodBom">
   <div class="papel">
     <div class="foto"><div class="bg" style="background-image:url('img/chef.jpg')"></div></div>
     <div class="txt">
       <div class="rot e e1">O lugar do GoodBom</div>
-      <h2 class="e e2">A cozinha do programa, abastecida pelo GoodBom.</h2>
+      <h2 class="e e2" style="font-size:52px">O melhor jantar, com os melhores convidados, servido pelo melhor supermercado da região: GoodBom.</h2>
       <ul class="lista-g e e3">
         <li>Os ingredientes de cada prato vêm do <b>GoodBom</b>, nos quatro episódios.</li>
         <li>O chef cozinha com os produtos em cena, e a <b>Wendy Meira</b> conta de onde eles vêm.</li>
@@ -371,8 +394,8 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
   <div class="pad"><div class="invest">
     <div>
       <div class="rot e e1">Investimento</div>
-      <h2 class="e e2" style="font-size:62px;font-weight:300;margin-top:14px">Valores por episódio.</h2>
-      <p class="apoio e e2" style="margin-top:18px;font-size:24px;color:#D2C9B1">O mesmo investimento vale para cada uma das quatro datas: 15 e 16 de dezembro, janeiro e fevereiro.</p>
+      <h2 class="e e2" style="font-size:62px;font-weight:300;margin-top:14px">Investimento por episódio.</h2>
+      <p class="apoio e e2" style="margin-top:18px;font-size:24px;color:#D2C9B1">Investimento para cada episódio: 15 e 16 de dezembro, janeiro e fevereiro.</p>
     </div>
     <div class="valores e e3">
       <div><span>Cota principal</span><b>R$ 3.997</b><em>por episódio</em></div>
@@ -386,8 +409,8 @@ p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
     <div class="rot e e1">Um lugar só</div>
     <h2 class="e e2">Cada episódio tem lugar para um supermercado. Esse lugar está guardado para o GoodBom.</h2>
     <div class="fio"></div>
-    <p class="apoio e e3">Esse espaço está reservado para o GoodBom até <b>5 de dezembro</b>. A temporada vai acontecer de qualquer forma. A gente gostaria que fosse com vocês.</p>
-    <p class="gancho e e4">O que falta para o GoodBom estar na mesa no dia 15?</p>
+    <p class="apoio e e3">Esse espaço está reservado para o GoodBom. A temporada vai acontecer de qualquer forma. A gente gostaria que fosse com vocês.</p>
+    <p class="gancho e e4">O que precisa para o GoodBom estar na mesa do Cozinha Gourmet?</p>
   </div></div>
 </section>
 <section class="slide fim" aria-label="Próximo passo">
