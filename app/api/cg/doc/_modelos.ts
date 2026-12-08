@@ -89,6 +89,59 @@ const COTAS: Record<string, { nome: string; filme: string; extra: string[]; conv
   },
 };
 
+// ---------- Cozinha Gourmet: permuta de produto (benefícios da cota Ambientes em troca de produto) ----------
+// {{PRODUTO}} vem do formulário (ex.: "12 (doze) garrafas de vinho ..."). {{VALOR}} é o valor de referência da cota.
+const PERMUTA_PRODUTO: Bruta[] = [
+  { titulo: "Objeto", itens: [
+    "Patrocínio da {{EMPRESA}}, por permuta, ao episódio do Cozinha Gourmet de {{DATA}}, um jantar com chef convidado, gravado com qualidade de cinema e publicado como episódio de websérie.",
+    "Em troca das contrapartidas da Cláusula 2, a {{EMPRESA}} fornece, sem cobrança, {{PRODUTO}}, para serviço aos convidados durante o jantar.",
+    "Exclusividade da {{EMPRESA}} no segmento de {{SEGMENTO}} neste episódio.",
+  ]},
+  { titulo: "Contrapartidas da ORBI", itens: [
+    "1 (um) filme de 1 minuto da {{EMPRESA}}, gravado durante o jantar e entregue em até 15 (quinze) dias após o evento, nos formatos horizontal (16:9) e vertical (9:16), com 1 (uma) rodada de ajustes.",
+    "Espaço de exposição em posição de destaque na noite do jantar.",
+    "Produto da {{EMPRESA}} em cena durante o episódio.",
+    "Menção da {{EMPRESA}} nos stories do programa, com marcação do seu perfil.",
+    "1 (um) corte do episódio com a marca da {{EMPRESA}}, entregue para as suas redes.",
+    "Distribuição de cartões e materiais de divulgação da {{EMPRESA}} aos convidados.",
+    "Logo da {{EMPRESA}} no cardápio entregue a cada convidado e presença da marca no episódio da websérie.",
+    "2 (dois) convites para o jantar.",
+  ]},
+  { titulo: "Obrigações da {{EMPRESA}}", itens: [
+    "Entregar os produtos do item 1.2 no local do jantar até o dia anterior ao evento, em horário combinado com a produção, em perfeitas condições de consumo e dentro do prazo de validade.",
+    "Enviar a marca em alta resolução e o perfil de redes sociais a ser marcado em até 5 (cinco) dias antes do evento.",
+    "Levar e retirar, por sua conta, os materiais de exposição, nos horários combinados com a produção.",
+    "Informar os nomes de quem usará os convites em até 2 (dois) dias antes do evento.",
+    "Aprovar ou pedir ajustes nos vídeos em até 5 (cinco) dias úteis do recebimento; sem manifestação nesse prazo, os vídeos serão considerados aprovados.",
+  ]},
+  { titulo: "Serviço dos produtos", itens: [
+    "A ORBI serve os produtos somente no jantar e somente a convidados maiores de 18 (dezoito) anos, quando se tratar de bebida alcoólica.",
+    "Os produtos que não forem consumidos no jantar ficam com a produção do programa, salvo combinação diferente por escrito antes do evento.",
+  ]},
+  { titulo: "Valor e permuta", itens: [
+    "O patrocínio é feito por permuta: a {{EMPRESA}} não cobra pelos produtos e a ORBI não cobra pelas contrapartidas. Não há pagamento de parte a parte.",
+    "Para registro, o valor de referência das contrapartidas é de R$ {{VALOR}} ({{EXTENSO}}), equivalente à cota Ambientes.",
+  ]},
+  { titulo: "Desistência, remarcação e cancelamento", itens: [
+    "Se a {{EMPRESA}} não entregar os produtos no prazo do item 3.1, a ORBI poderá retirar do episódio as contrapartidas desta permuta, sem qualquer cobrança de parte a parte.",
+    "Se a ORBI precisar remarcar o episódio, a permuta vale para a nova data. Se a {{EMPRESA}} não puder participar na nova data, as partes encerram este termo sem multa, e a ORBI devolve os produtos já entregues que não tiverem sido consumidos.",
+    "Nos casos de caso fortuito ou força maior, as partes definem nova data em até 30 (trinta) dias, sem multa.",
+  ]},
+  { titulo: "Imagem, marca e uso dos conteúdos", itens: [
+    "A {{EMPRESA}} autoriza o uso da sua marca, dos seus produtos e das imagens gravadas no evento no episódio, nos cortes e na divulgação do Cozinha Gourmet, por prazo indeterminado.",
+    "A {{EMPRESA}} poderá usar os vídeos que receber em seus canais próprios, por prazo indeterminado. O uso em mídia paga ou em peças de terceiros depende de autorização prévia da ORBI, em razão dos direitos de imagem de chef, apresentadora e convidados.",
+    "Os direitos autorais sobre o formato Cozinha Gourmet, o episódio e as gravações pertencem à ORBI e à Agência Nexo.",
+  ]},
+  { titulo: "Proteção de dados", itens: [
+    "As partes tratarão os dados pessoais de convidados e contatos apenas para os fins deste termo, conforme a Lei nº 13.709/2018 (LGPD), e não os repassarão a terceiros.",
+  ]},
+  { titulo: "Disposições gerais", itens: [
+    "Este termo não gera vínculo trabalhista, societário ou de representação entre as partes. Alterações só valem por escrito.",
+    "As partes reconhecem a validade da assinatura eletrônica deste termo, feita com confirmação por código enviado ao WhatsApp de cada signatário e registro de data, hora, IP e código de verificação do documento, nos termos do art. 10, § 2º, da MP nº 2.200-2/2001 e da Lei nº 14.063/2020.",
+    "Fica eleito o foro da Comarca de Campinas/SP para dirimir questões deste termo.",
+  ]},
+];
+
 function termo(modelo: string): Bruta[] {
   const c = COTAS[modelo];
   return [
@@ -634,6 +687,7 @@ export const MODELOS: Record<string, { titulo: string; cota: string; bruto: () =
   termo_prato: { titulo: "Termo de Compromisso de Patrocínio · Cota Prato Principal", cota: "Prato Principal", bruto: () => termo("termo_prato") },
   termo_entrada: { titulo: "Termo de Compromisso de Patrocínio · Cota Entrada", cota: "Entrada", bruto: () => termo("termo_entrada") },
   contrato_brinde: { titulo: "Contrato de Patrocínio e Fornecimento de Brindes", cota: "Parceiro", bruto: () => PARCEIRO_BRINDE },
+  termo_permuta_produto: { titulo: "Termo de Compromisso de Patrocínio por Permuta · Cota Ambientes", cota: "Ambientes (permuta)", bruto: () => PERMUTA_PRODUTO },
   termo_permuta_mesa: { titulo: "Termo de Compromisso de Patrocínio por Permuta · Mesa posta", cota: "Entrada (permuta)", bruto: () => PERMUTA_MESA },
 };
 

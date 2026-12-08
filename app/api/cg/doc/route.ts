@@ -174,6 +174,12 @@ export async function POST(req: Request) {
       const data = dataForm ? fmt(new Date(dataForm + "T12:00:00-03:00")) : ev ? fmt(new Date(ev.data_hora)) : "[data do episódio]";
       // Contratos da ORBI: mensalidade, renovação, vencimento, volume, CNAEs e foro
       let extras: Record<string, string> | undefined;
+      // Permuta de produto: o produto entra no texto pelo marcador {{PRODUTO}}
+      if (modelo === "termo_permuta_produto") {
+        const produto = String(b.produto || "").trim();
+        if (!produto) return err("Descreva o produto da permuta.");
+        extras = { PRODUTO: produto };
+      }
       if (orbiDoc) {
         const num = (v: unknown) => Number(String(v || "").replace(/\./g, "").replace(",", "."));
         const x = b.extras || {};

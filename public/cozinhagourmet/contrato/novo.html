@@ -14,6 +14,7 @@
     <option value="termo_sabores">Termo de compromisso · Cota Sabores</option>
     <option value="termo_ambientes">Termo de compromisso · Cota Ambientes</option>
     <option value="termo_conexoes">Termo de compromisso · Cota Conexões</option>
+    <option value="termo_permuta_produto">Termo de compromisso · Permuta de produto (benefícios da cota Ambientes)</option>
     <option value="termo_entrada">Termo de compromisso · Cota Entrada (nome antigo)</option>
     <option value="termo_prato">Termo de compromisso · Cota Prato Principal (nome antigo)</option>
     <option value="termo_anfitriao">Termo de compromisso · Cota Anfitrião (nome antigo)</option>
@@ -34,6 +35,7 @@
     <div><label for="representante"><b>Representante</b> (nome completo)</label><input id="representante" type="text"></div>
     <div><label for="whatsapp"><b>WhatsApp do representante</b></label><input id="whatsapp" type="tel" inputmode="numeric" placeholder="(19) 99999-9999"></div>
   </div>
+  <div id="produto-box" class="hidden"><label for="produto"><b>Produto da permuta</b> (como aparece no texto)</label><input id="produto" type="text" placeholder="12 (doze) garrafas de vinho ..."></div>
   <label for="data_episodio"><b>Data do episódio</b></label><input id="data_episodio" type="date" required>
   <div class="row two">
     <div><label for="valor"><b>Valor</b> (R$)</label><input id="valor" type="text" inputmode="decimal" placeholder="1.797,00"></div>
@@ -56,12 +58,12 @@ $('cnpj').addEventListener('blur',async()=>{const c=$('cnpj').value.replace(/\D/
    const end=[[j.descricao_tipo_de_logradouro,j.logradouro].filter(Boolean).join(' '),j.numero,j.complemento,j.bairro,(j.municipio||'')+'/'+(j.uf||''),j.cep?'CEP '+String(j.cep).replace(/(\d{5})(\d{3})/,'$1-$2'):''].filter(x=>x&&String(x).trim()).join(', ');
    if(!$('endereco').value)$('endereco').value=end;$('msg').textContent=j.logradouro?'Confira o endereço antes de criar.':'Atenção: o CNPJ não trouxe a rua e o número. Complete o endereço à mão.'}catch(e){$('msg').textContent='Não achei esse CNPJ automaticamente. Preencha à mão.'}});
 // Valor padrão de cada cota nova (preenche o campo ao trocar o modelo, se ele estiver vazio ou com outro valor padrão)
-const VAL={termo_sabores:'1.397,00',termo_ambientes:'2.597,00',termo_conexoes:'4.797,00'};
-function valorPadrao(){const m=$('modelo').value,atual=$('valor').value.trim();if(VAL[m]&&(!atual||Object.values(VAL).includes(atual)))$('valor').value=VAL[m]}
+const VAL={termo_sabores:'1.397,00',termo_ambientes:'2.597,00',termo_conexoes:'4.797,00',termo_permuta_produto:'2.597,00'};
+function valorPadrao(){$('produto-box').classList.toggle('hidden',$('modelo').value!=='termo_permuta_produto');const m=$('modelo').value,atual=$('valor').value.trim();if(VAL[m]&&(!atual||Object.values(VAL).includes(atual)))$('valor').value=VAL[m]}
 $('modelo').addEventListener('change',valorPadrao);valorPadrao();
 $('f').onsubmit=async e=>{e.preventDefault();const b=$('go');b.disabled=true;$('msg').textContent='';
   const v=id=>$(id).value.trim();
-  try{const j=await api({acao:'novo',modelo:v('modelo'),data_episodio:v('data_episodio'),valor:v('valor'),pagamento:v('pagamento'),parte:{razao:v('razao'),fantasia:v('fantasia'),cnpj:v('cnpj'),endereco:v('endereco'),representante:v('representante'),whatsapp:v('whatsapp'),segmento:v('segmento')}});location.href=j.admin}
+  try{const j=await api({acao:'novo',modelo:v('modelo'),data_episodio:v('data_episodio'),produto:v('produto'),valor:v('valor'),pagamento:v('pagamento'),parte:{razao:v('razao'),fantasia:v('fantasia'),cnpj:v('cnpj'),endereco:v('endereco'),representante:v('representante'),whatsapp:v('whatsapp'),segmento:v('segmento')}});location.href=j.admin}
   catch(err){$('msg').textContent=err.message;b.disabled=false}};
 api({acao:'listar'}).then(j=>{$('lista').innerHTML=j.docs.length?j.docs.map(d=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><a href="${d.admin}" style="color:var(--bone)">${esc(d.parte.fantasia)} · ${esc(d.titulo)}</a><br><span class="small">${ST[d.status]||d.status} · R$ ${Number(d.valor).toLocaleString('pt-BR',{minimumFractionDigits:2})}</span></div>`).join(''):'Nenhum ainda.'}).catch(e=>{$('lista').textContent=e.message;$('f').classList.add('hidden')});
 </script></body></html>
