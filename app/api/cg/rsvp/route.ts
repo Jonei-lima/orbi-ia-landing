@@ -63,6 +63,7 @@ export async function POST(req: Request) {
     let statusFinal: string = status;
     let vaga: { whatsapp?: string; texto?: string } = {};
     let motivo: string | undefined; let limite: number | undefined;
+    const { data: antes } = await supabase.from("cg_presencas").select("status").eq("evento_id", evento.id).eq("contato_id", contato.id).maybeSingle();
     const { data: pres, error: ep } = await supabase.rpc("cg_presenca_site", { p_whatsapp: whatsapp, p_slug: evento.slug, p_status: status });
     if (!ep && pres && !pres.erro) {
       statusFinal = pres.status || status;
@@ -94,7 +95,10 @@ export async function POST(req: Request) {
       : statusFinal === "lista_espera" ? (GRUPOS[motivo || ""] ? `lista de espera (${limite} lugares para ${GRUPOS[motivo || ""]} já preenchidos)` : "lista de espera (lotado)")
       : "recusa";
     const rest = statusFinal === "confirmado" && (restricao || restricaoObs) ? `\nRestrição alimentar: ${[restricao, restricaoObs].filter(Boolean).join(" · ")}` : "";
-    if (admin) await sendWhats(admin, `Cozinha Gourmet · ${rotulo}\n${nome}${perfil ? " · " + perfil : ""}\n${instagram} · wa.me/${whatsapp}${rest}`);
+    const repetida = !!antes && antes.status === statusFinal;
+    const diaEv = new Date(evento.data_hora).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+    const jantar = `${diaEv} · ${evento.local || evento.titulo || evento.slug}`;
+    if (admin) await sendWhats(admin, `Cozinha Gourmet · ${repetida ? rotulo + " (repetida: já constava assim)" : rotulo}\nJantar: ${jantar}\n${nome}${perfil ? " · " + perfil : ""}\n${instagram} · wa.me/${whatsapp}${rest}`);
 
     const aviso = statusFinal === "lista_espera" && GRUPOS[motivo || ""]
       ? `Este jantar tem ${limite} lugares para ${GRUPOS[motivo || ""]}, e eles já foram preenchidos. A Clara vai te perguntar no WhatsApp se você quer ser avisado(a) caso alguém desista.`
