@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     const CG = "https://www.programacozinhagourmet.com.br";
     const orbi = [{ type: "host" as const, value: "(www\\.)?agenteorbiia\\.com" }];
     const novo = [{ type: "host" as const, value: "(www\\.)?programacozinhagourmet\\.com\\.br" }];
-    const paginas = "fotos|checkin|confirmar|patrocinio|parceria|trama|episodio2|videos|direitos";
+    const paginas = "fotos|checkin|confirmar|patrocinio|parceria|trama|videos|direitos";
     return [
       // Desenho da distribuidora: link antigo (sem senha) vai para a versão protegida
       { source: "/distribuidora-frios-8m3r/:rest*", destination: "/desenho/distribuidora-frios", permanent: false },
@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       { source: "/cozinhagourmet/contrato", has: orbi, destination: `${CG}/contrato`, permanent: true },
       { source: "/cozinhagourmet/episodios/:ep", has: orbi, destination: `${CG}/episodios/:ep`, permanent: true },
       { source: "/cozinhagourmet/contrato/:sub(admin|novo)", has: orbi, destination: `${CG}/contrato/:sub`, permanent: true },
+      // Especial de Natal (17/12, Vini Colchões) cancelado: links antigos vão para páginas ativas
+      { source: "/cozinhagourmet/episodio2", destination: `${CG}/patrocinio`, permanent: false },
+      { source: "/confirmar/vini", has: novo, destination: "/", permanent: false },
+      { source: "/:ep(episodio2|episodio3)", has: novo, destination: "/patrocinio", permanent: false },
       // no domínio novo, endereço curto
       { source: "/cozinhagourmet", has: novo, destination: "/", permanent: true },
       { source: "/cozinhagourmet/site", has: novo, destination: "/", permanent: true },
@@ -37,15 +41,12 @@ const nextConfig: NextConfig = {
       { source: "/recepcao", has: cg, destination: "/cozinhagourmet/recepcao/index.html" },
       { source: "/confirmar", has: cg, destination: "/cozinhagourmet/confirmar/index.html" },
       { source: "/confirmar/lar-brasileiro", has: cg, destination: "/cozinhagourmet/confirmar/lar-brasileiro/index.html" },
-      { source: "/confirmar/vini", has: cg, destination: "/cozinhagourmet/confirmar/vini/index.html" },
       { source: "/patrocinio", has: cg, destination: "/cozinhagourmet/patrocinio/index.html" },
       { source: "/patrocinio-valores", has: cg, destination: "/cozinhagourmet/patrocinio-valores/index.html" },
       { source: "/parceria", has: cg, destination: "/cozinhagourmet/parceria/index.html" },
       { source: "/trama", has: cg, destination: "/cozinhagourmet/trama/index.html" },
       { source: "/videos", has: cg, destination: "/cozinhagourmet/videos/index.html" },
       { source: "/direitos", has: cg, destination: "/cozinhagourmet/direitos/index.html" },
-      { source: "/episodio2", has: cg, destination: "/cozinhagourmet/episodio2/index.html" },
-      { source: "/episodio3", has: cg, destination: "/cozinhagourmet/episodio2/index.html" },
       { source: "/equipe", has: cg, destination: "/cozinhagourmet/equipe/index.html" },
       { source: "/proposta", has: cg, destination: "/cozinhagourmet/proposta/index.html" },
       { source: "/bni", has: cg, destination: "/cozinhagourmet/bni/index.html" },
@@ -68,7 +69,6 @@ const nextConfig: NextConfig = {
       { source: "/cozinhagourmet/patrocinio", destination: "/cozinhagourmet/patrocinio/index.html" },
       { source: "/cozinhagourmet/trama", destination: "/cozinhagourmet/trama/index.html" },
       { source: "/cozinhagourmet/parceria", destination: "/cozinhagourmet/parceria/index.html" },
-      { source: "/cozinhagourmet/episodio2", destination: "/cozinhagourmet/episodio2/index.html" },
       { source: "/cozinhagourmet/fotos", destination: "/cozinhagourmet/fotos/index.html" },
       { source: "/cozinhagourmet/equipe", destination: "/cozinhagourmet/equipe/index.html" },
       { source: "/cozinhagourmet/episodios/lar-brasileiro", destination: "/cozinhagourmet/episodios/lar-brasileiro/index.html" },
