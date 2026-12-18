@@ -3,559 +3,653 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<base href="/cozinhagourmet/patrocinio/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Cozinha Gourmet · Patrocínio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="Cozinha Gourmet · Sua marca à mesa de quem decide">
+<meta property="og:description" content="Um jantar fechado, um chef convidado e convidados escolhidos um a um. A noite vira websérie.">
+<meta property="og:image" content="https://www.programacozinhagourmet.com.br/cozinhagourmet/patrocinio/img/ep2-chef-empratando.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="/cozinhagourmet/img/cg-favicon-64.png"><link rel="apple-touch-icon" href="/cozinhagourmet/img/cg-apple-touch.png">
 <style>
-:root {
-  /* Deck paisagem 16:9. Fundo quase preto esverdeado, dourado como luz, creme no texto. Fotos em sangria. */
-  --noite: #08130E;
-  --verde: #0E2A1E;
-  --verde-2: #143726;
-  --dourado: #C9A45C;
-  --dourado-claro: #E6CC92;
-  --creme: #F4EEDF;
-  --nevoa: #A9A08A;
-  --display: "Fraunces", Georgia, serif;
-  --texto: "Manrope", "Helvetica Neue", Arial, sans-serif;
-  color-scheme: dark;
+@font-face{font-family:F;src:url(/cozinhagourmet/site/fonts/fraunces-latin-opsz-normal.woff2)}
+@font-face{font-family:F;src:url(/cozinhagourmet/site/fonts/fraunces-latin-ext-opsz-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:M;src:url(/cozinhagourmet/site/fonts/manrope-latin-500-normal.woff2)}
+@font-face{font-family:M;src:url(/cozinhagourmet/site/fonts/manrope-latin-ext-500-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:S;src:url(/cozinhagourmet/site/fonts/pinyon-script-latin-400-normal.woff2)}
+:root{--cr:#F6F0E2;--cr2:#EFE5CF;--g:#C9A45C;--gd:#9A7A3A;--v:#0E2A1E;--t:#1F2A24;--mut:#5E655F;--ease:cubic-bezier(.2,.7,.1,1);color-scheme:only light}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{background:var(--cr);color:var(--t);font-family:M,system-ui,sans-serif;font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+b{font-weight:700}
+.w{max-width:1240px;margin:0 auto;padding:0 40px;position:relative}
+.F{font-family:F,Georgia,serif;font-variation-settings:"opsz" 144;font-weight:600;letter-spacing:-.02em;line-height:1.04}
+.S{font-family:S,cursive;font-weight:400;color:var(--gd);letter-spacing:0}
+.k{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gd);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;transition:background .3s,color .3s,transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn i{display:inline-block;width:18px;height:1px;background:currentColor;position:relative;transition:width .3s var(--ease)}
+.btn i:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover i{width:28px}
+.btn-g{background:var(--g);color:var(--v)}.btn-g:hover{background:#d6b46b}
+.btn-o{border:1px solid var(--v);color:var(--v)}.btn-o:hover{background:var(--v);color:var(--cr)}
+.btn-oc{border:1px solid var(--g);color:var(--g)}.btn-oc:hover{background:var(--g);color:var(--v)}
+.ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.line{fill:none;stroke:var(--g);stroke-width:1.3}
+.hl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:140px;display:block}
+.wtop{position:absolute;left:0;right:0;top:-1px;width:100%;height:110px;display:block}
+.dark{background:var(--v);color:var(--cr);position:relative;overflow:hidden}
+.dark .k{color:var(--g)}
+.dark p{color:#D5CFBF}
+.dark .S{color:var(--g)}
+
+/* ---- movimento ---- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+.sp .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.sp .wd>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.sp.on .wd>span{transform:none}
+.im{overflow:hidden;position:relative}
+.im img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 2s var(--ease)}
+.im.rvi:after{content:"";position:absolute;inset:-1px;background:var(--cv,var(--cr));transform-origin:50% 0;transition:transform 1.4s var(--ease);transition-delay:var(--d,0s);z-index:3}
+.im.rvi.on:after{transform:scaleY(0)}
+.im.on img{transform:scale(1)}
+.dark .im{--cv:var(--v)}.alt .im{--cv:var(--cr2)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 3.2s var(--ease);transition-delay:var(--d,0s)}
+.draw.on{stroke-dashoffset:0}
+
+/* ---- header ---- */
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,box-shadow .4s}
+header.sc{background:rgba(246,240,226,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(154,122,58,.25)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:92px;transition:height .4s}
+header.sc .hd{height:72px}
+.hd img{height:60px;transition:height .4s}
+header.sc .hd img{height:48px}
+nav{display:flex;gap:34px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
+nav a{position:relative;padding:4px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gd);transition:width .4s var(--ease)}
+nav a:hover:after{width:100%}
+.hd .btn{padding:12px 22px;font-size:12px}
+
+/* ---- hero ---- */
+.hero{position:relative;padding:170px 0 210px;overflow:hidden}
+.hero .w{z-index:2;display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.ht{grid-column:1/7;position:relative;z-index:2}
+.hero h1{font-size:86px;margin:22px 0 30px;color:var(--v)}
+.hero p{font-size:19px;color:var(--mut);max-width:480px}
+.hv{grid-column:8/13;position:relative;height:660px}
+.hv .p1{position:absolute;right:0;top:0;width:420px;height:590px;border-radius:260px 260px 260px 28px}
+.hv .p1 img{object-position:center 30%}
+.hv .p2{position:absolute;left:-70px;bottom:-6px;width:220px;height:220px;border-radius:50%;border:10px solid var(--cr);z-index:2}
+.hv .ring{position:absolute;right:-26px;top:-26px;width:472px;height:642px;border:1px solid var(--g);border-radius:286px 286px 286px 44px;pointer-events:none}
+.hv .sig{position:absolute;right:-6px;bottom:-20px;font-size:44px;transform:rotate(-6deg);z-index:3}
+.hv .cap{position:absolute;right:440px;top:110px;width:170px;font-size:13px;color:var(--mut);line-height:1.5;text-align:right}
+.hv .cap b{display:block;font-family:F;font-size:18px;color:var(--v);font-weight:600}
+
+/* ---- antes de tudo ---- */
+.at{padding:40px 0 180px}
+.at .w{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;min-height:540px}
+.at .tx{grid-column:1/7;position:relative;z-index:2}
+.at h2{font-size:60px;margin:18px 0 26px}
+.at p{max-width:520px;font-size:18px}
+.at .gancho{font-family:F;font-size:30px;color:var(--g);margin-top:30px;font-weight:500;line-height:1.2}
+.at .ph{position:absolute;right:0;top:0;bottom:130px;width:40%;border-radius:420px 0 0 420px / 50% 0 0 50%}
+.at .ph img{object-position:center 30%}
+.at .wave{fill:var(--cr)}
+
+/* ---- o que voce quer ---- */
+.qr{padding:110px 0 140px;position:relative}
+.qr .w{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.col{grid-column:1/7;position:relative;height:640px}
+.col .a{position:absolute;left:0;top:0;width:310px;height:470px;border-radius:200px 200px 22px 22px}
+.col .a img{object-position:center 35%}
+.col .b{position:absolute;left:255px;top:310px;width:270px;height:270px;border-radius:50%;border:10px solid var(--cr);z-index:2}
+.col .c{position:absolute;left:340px;top:20px;width:220px;height:250px;border-radius:22px 120px 22px 22px}
+.col .sig{position:absolute;left:30px;bottom:14px;font-size:40px;transform:rotate(-5deg)}
+.pt{grid-column:8/13}
+.pt h2{font-size:54px;color:var(--v);margin:18px 0 24px}
+.pt p{color:var(--mut);margin-bottom:16px}
+.pt p b{color:var(--v)}
+.pil{margin-top:30px}
+.pil div{display:flex;align-items:baseline;gap:18px;padding:15px 0;border-bottom:1px solid rgba(154,122,58,.3)}
+.pil b{font-family:F;font-size:26px;color:var(--v);font-weight:600;min-width:120px}
+.pil span{font-size:15px;color:var(--mut)}
+
+/* ---- chef ---- */
+.chef{background:var(--cr2);padding:170px 0 150px;position:relative;overflow:hidden}
+.chef .wtop{fill:var(--cr)}
+.chef .w{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.chef .vis{grid-column:1/6;position:relative;height:700px}
+.chef .p1{position:absolute;left:0;top:0;width:400px;height:600px;border-radius:30px 260px 30px 260px}
+.chef .p1 img{object-position:center 20%}
+.chef .p2{position:absolute;left:290px;bottom:0;width:210px;height:270px;border-radius:120px 120px 18px 18px;border:10px solid var(--cr2);z-index:2}
+.chef .ring{position:absolute;left:-22px;top:-22px;width:444px;height:644px;border:1px solid var(--g);border-radius:44px 282px 44px 282px;pointer-events:none}
+.chef .tx{grid-column:7/13}
+.chef h2{font-size:76px;color:var(--v);margin:16px 0 6px}
+.chef .prato{font-size:46px;display:block;transform:rotate(-3deg);margin:0 0 24px 6px}
+.chef p{color:var(--mut);margin-bottom:16px;max-width:520px}
+.tl{margin:30px 0 10px;border-top:1px solid rgba(154,122,58,.35)}
+.tl div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(154,122,58,.35);align-items:baseline}
+.tl b{font-family:F;font-variation-settings:"opsz" 144;font-weight:600;font-size:34px;color:var(--gd);line-height:1;letter-spacing:-.02em}
+.tl span{font-size:15.5px;color:var(--t)}
+.tl span small{display:block;color:var(--mut);font-size:14px}
+
+/* ---- episodios ---- */
+.eps{padding:150px 0 150px;position:relative;overflow:hidden}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;gap:30px}
+.hdr h2{font-size:58px;color:var(--v);margin-top:14px}
+.hdr p{max-width:380px;color:var(--mut);font-size:15px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.epi{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:end}
+.epi:nth-child(2){margin-top:110px}
+.vb{position:relative;width:250px;aspect-ratio:9/16;border-radius:140px 140px 22px 22px;background:var(--v);cursor:pointer}
+.vb video{width:100%;height:100%;object-fit:cover;display:block}
+.vb .snd{position:absolute;right:12px;bottom:12px;z-index:4;background:rgba(246,240,226,.92);color:var(--v);border:0;border-radius:999px;padding:9px 14px;font:700 11px M,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.epi .n{font-family:F;font-size:110px;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--g);font-weight:600}
+.epi h3{font-family:F;font-size:30px;color:var(--v);margin:16px 0 8px;font-weight:600;line-height:1.1}
+.epi p{font-size:15px;color:var(--mut)}
+.epi .lk{display:inline-block;margin-top:18px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--g);padding-bottom:4px}
+.wendy{display:flex;align-items:center;gap:22px;margin:90px auto 0;max-width:620px}
+.wendy .im{width:96px;height:96px;border-radius:50%;flex:none}
+.wendy .im img{object-position:center 18%}
+.wendy p{color:var(--mut);font-size:15.5px}
+.wendy p b{color:var(--v);font-family:F;font-size:20px;font-weight:600}
+
+/* ---- numeros ---- */
+.nm{padding:60px 0 190px}
+.nm h2{font-size:56px;margin:14px 0 18px;max-width:640px}
+.nm .nt{font-size:15px;max-width:520px}
+.lin{margin-top:60px;display:grid;grid-template-columns:190px repeat(4,minmax(0,1fr));border-top:1px solid rgba(201,164,92,.35)}
+.lin+.lin{margin-top:0}
+.lin>div{padding:30px 22px 26px;border-bottom:1px solid rgba(201,164,92,.35);border-right:1px solid rgba(201,164,92,.2)}
+.lin>div:last-child{border-right:0}
+.lin .ep{padding-left:0}
+.lin .ep b{display:block;font-family:F;font-size:26px;font-weight:600;color:var(--cr)}
+.lin .ep span{font-size:13px;color:#A9A08A;letter-spacing:.06em}
+.lin .c b{display:block;font-family:F;font-variation-settings:"opsz" 144;font-weight:600;font-size:56px;line-height:1;color:var(--g);letter-spacing:-.03em;white-space:nowrap}
+.lin .c span{display:block;margin-top:10px;color:#D5CFBF;font-size:14.5px}
+.lin .vz{display:flex;align-items:center}
+.lin .vz span{font-size:14px;color:#A9A08A;font-style:normal;line-height:1.5}
+.nm .wave{fill:var(--cr)}
+
+/* ---- depoimentos ---- */
+.dp{padding:130px 0 140px;position:relative}
+.dp .w{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.dp .vis{grid-column:1/6;position:relative;height:640px}
+.dp .vb{position:absolute;left:0;top:0;width:300px}
+.dp .ph2{position:absolute;left:250px;bottom:0;width:230px;height:300px;border-radius:22px 120px 22px 22px;border:10px solid var(--cr);z-index:2}
+.dp .ph2 img{object-position:center 25%}
+.dp .tx{grid-column:7/13}
+.dp h2{font-size:58px;color:var(--v);margin:16px 0 30px}
+.qs{display:grid;gap:16px}
+.qs blockquote{background:#fff;border-radius:0 44px 0 44px;padding:24px 30px}
+.qs blockquote p{font-family:F;font-size:21px;line-height:1.35;color:var(--v);font-weight:500}
+.qs cite{display:block;margin-top:10px;font-style:normal;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gd);font-weight:700}
+.dp .nota{margin-top:22px;font-size:14px;color:var(--mut)}
+.dp .nota b{color:var(--v)}
+
+/* ---- o que leva ---- */
+.lv{background:var(--cr2);padding:170px 0 150px;position:relative}
+.lv .wtop{fill:var(--cr)}
+.lv .w{display:grid;grid-template-columns:repeat(12,1fr);gap:0;align-items:start}
+.lv .tx{grid-column:1/8}
+.lv h2{font-size:58px;color:var(--v);margin:16px 0 44px;max-width:640px}
+.tres{display:grid;grid-template-columns:1fr;gap:0;max-width:620px}
+.tres div{display:grid;grid-template-columns:50px 1fr;gap:14px;padding:20px 0;border-top:1px solid rgba(154,122,58,.35)}
+.tres div:last-child{border-bottom:1px solid rgba(154,122,58,.35)}
+.tres i{font-style:normal;font-family:F;color:var(--gd);font-size:20px}
+.tres b{display:block;font-family:F;font-size:26px;color:var(--v);font-weight:600;line-height:1.15;margin-bottom:6px}
+.tres span{color:var(--mut);font-size:15.5px}
+.lv .vis{grid-column:9/13;position:relative}
+.lv .ph{height:520px;border-radius:260px 260px 22px 22px}
+.lv .ph img{object-position:58% center}
+.lv .cap{margin-top:18px;font-size:13.5px;color:var(--mut);line-height:1.5}
+.lv .cap b{display:block;font-family:F;color:var(--v);font-size:18px;font-weight:600}
+.canais{grid-column:1/13;margin-top:70px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.chips span{border:1px solid var(--gd);border-radius:999px;padding:12px 22px;font-size:14.5px;color:var(--v)}
+.chips span b{font-family:F;font-size:22px;font-weight:600;margin-right:6px;color:var(--gd)}
+
+/* ---- cotas ---- */
+.ct{padding:150px 0 130px;position:relative}
+.ct .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.ct h2{font-size:60px;color:var(--v);margin-top:14px}
+.ct .base{max-width:440px;color:var(--mut);font-size:15px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.cota{background:#fff;border-radius:150px 150px 22px 22px;padding:58px 26px 28px;display:flex;flex-direction:column;gap:12px;position:relative;transition:opacity 1.1s var(--ease),transform .6s var(--ease),box-shadow .5s var(--ease)}
+.cota:hover{box-shadow:0 22px 50px rgba(154,122,58,.18)}
+.cota.top{background:var(--v);color:var(--cr)}
+.selo{align-self:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);font-weight:700;text-align:center}
+.selo b{display:block;font-family:F;font-size:44px;letter-spacing:0;line-height:1;color:var(--g);margin-bottom:4px}
+.cota .nome{font-family:F;font-size:32px;font-weight:600;color:var(--v);text-align:center;line-height:1.1;margin-top:6px}
+.cota.top .nome{color:var(--cr)}
+.cota .pra{font-size:14px;color:var(--mut);text-align:center;min-height:44px}
+.cota.top .pra{color:#BDB6A3}
+.preco{font-family:F;font-size:34px;color:var(--gd);text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;padding:8px 0;border-top:1px solid rgba(154,122,58,.3);border-bottom:1px solid rgba(154,122,58,.3)}
+.cota.top .preco{color:var(--g);border-color:rgba(201,164,92,.35)}
+.preco.oculto{font-family:M;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:16px 0}
+.cota.top .preco.oculto{color:#BDB6A3}
+.preco.revelado{animation:brilho 1.4s ease both}
+@keyframes brilho{0%{opacity:0;letter-spacing:.1em}100%{opacity:1;letter-spacing:0}}
+.mais-prod{font-size:13px;color:var(--gd);font-weight:700;text-align:center;margin-top:-4px}
+.cota ul{list-style:none;display:grid;gap:8px;font-size:14px;line-height:1.45;margin-top:4px}
+.cota li{padding-left:18px;position:relative}
+.cota li:before{content:"";position:absolute;left:0;top:.65em;width:8px;height:1px;background:var(--g)}
+.cota li.mais{padding-left:0;color:var(--gd);font-weight:700;font-size:13px;letter-spacing:.04em}
+.cota.top li.mais{color:var(--g)}
+.cota li.mais:before{display:none}
+.codigo{position:absolute;width:1px;height:1px;opacity:0;border:0;padding:0}
+.todas{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;font-size:14.5px;color:var(--mut)}
+.todas b{color:var(--gd)}
+
+/* ---- regra ---- */
+.rg{padding:60px 0 150px}
+.rg .w{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.rg .tx{grid-column:1/6}
+.rg h2{font-size:56px;color:var(--v);margin:16px 0 22px}
+.rg p{color:var(--mut);font-size:19px;max-width:440px}
+.rg .S{font-size:38px;display:block;margin-top:20px;transform:rotate(-3deg)}
+.mesa-svg{grid-column:7/13;width:100%;max-width:600px;justify-self:end}
+.mesa-svg .cad{fill:var(--cr);stroke:var(--gd);stroke-width:1.5;transition:fill .4s ease,transform .5s var(--ease);transform-box:fill-box;transform-origin:center;transform:scale(.4)}
+.mesa-svg .cad.on{fill:var(--g);transform:scale(1)}
+
+/* ---- fim ---- */
+.fim{padding:150px 0 120px}
+.fim .wtop{fill:var(--cr)}
+.fim .w{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.fim .tx{grid-column:1/7;position:relative;z-index:2}
+.fim h2{font-size:64px;margin:16px 0 24px}
+.fim p{max-width:520px;font-size:18px}
+.prox{display:inline-flex;align-items:center;gap:14px;margin-top:30px;border:1px solid rgba(201,164,92,.5);border-radius:999px;padding:10px 22px 10px 10px;font-size:14.5px;color:var(--cr)}
+.prox b{white-space:nowrap;background:var(--g);color:var(--v);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:560px}
+.cts a{display:block;border:1px solid rgba(201,164,92,.4);border-radius:0 40px 0 40px;padding:22px 24px;transition:background .3s,border-color .3s}
+.cts a:hover{background:rgba(201,164,92,.1);border-color:var(--g)}
+.cts span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--g);font-weight:700}
+.cts b{display:block;font-family:F;font-size:26px;font-weight:600;margin-top:6px}
+.cts em{display:block;font-style:normal;color:#D5CFBF;font-size:15px;margin-top:2px}
+.fim .vis{grid-column:8/13;position:relative;height:560px}
+.fim .ph{position:absolute;right:0;top:0;width:100%;height:470px;border-radius:300px 40px 300px 40px}
+.fim .ph img{object-position:center 40%}
+.fim .sig{position:absolute;left:10px;bottom:0;font-size:44px;transform:rotate(-5deg)}
+footer{background:var(--v);color:#A9A08A;padding:0 0 34px;font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(201,164,92,.25);padding-top:26px}
+footer a{border-bottom:1px solid currentColor}
+
+/* ---- celular ---- */
+@media(max-width:900px){
+ .w{padding:0 22px}
+ nav{display:none}.hd{height:74px}.hd img{height:46px}.hd .btn{padding:10px 16px;font-size:11px}
+ .hero{padding:120px 0 150px}
+ .hero .w,.at .w,.qr .w,.chef .w,.dp .w,.lv .w,.rg .w,.fim .w{display:block}
+ .hero h1{font-size:50px}
+ .hv{height:470px;margin-top:56px}
+ .hv .p1{width:76%;height:420px;right:4%}
+ .hv .ring{width:calc(76% + 36px);height:456px;right:calc(4% - 18px);top:-18px}
+ .hv .p2{left:0;width:140px;height:140px;bottom:0}
+ .hv .cap{display:none}.hv .sig{font-size:32px;right:4%}
+ .wave{height:70px}.wtop{height:60px}
+ .at{padding:20px 0 110px}.at .w{min-height:0}
+ .at h2{font-size:40px}.at .gancho{font-size:24px}
+ .at .ph{position:relative;width:auto;height:280px;margin:0 0 44px 22px;bottom:auto;border-radius:200px 0 0 200px / 50% 0 0 50%}
+ .qr{padding:80px 0 90px}.col{height:470px;margin-bottom:40px}
+ .col .a{width:56%;height:340px}.col .c{left:auto;right:0;width:44%;height:200px}.col .b{left:28%;top:230px;width:200px;height:200px}
+ .col .sig{left:auto;right:0;bottom:-30px}
+ .hero .hl{opacity:.45}
+ .pt h2,.hdr h2,.dp h2,.lv h2,.ct h2,.rg h2{font-size:40px}
+ .chef{padding:110px 0 90px}.chef .vis{height:520px;margin-bottom:50px}
+ .chef .p1{width:72%;height:450px}.chef .ring{width:calc(72% + 44px);height:494px}
+ .chef .p2{left:auto;right:0;width:42%;height:220px}
+ .chef h2{font-size:50px}.chef .prato{font-size:36px}
+ .tl div{grid-template-columns:80px 1fr}.tl b{font-size:26px}
+ .eps{padding:90px 0}.hdr{flex-direction:column;align-items:flex-start}
+ .duas{grid-template-columns:1fr;gap:60px}.epi:nth-child(2){margin-top:0}
+ .epi{grid-template-columns:44% 1fr;gap:20px}.vb{width:100%}.epi .n{font-size:72px}.epi h3{font-size:24px}
+ .wendy{margin-top:60px}
+ .nm{padding:30px 0 120px}.nm h2{font-size:38px}
+ .lin{grid-template-columns:1fr 1fr}.lin .ep{grid-column:1/3;padding:24px 0 8px;border-right:0}
+ .lin>div{padding:20px 14px 18px}.lin>div:nth-child(odd){border-right:0}.lin .c b{font-size:42px}.lin .vz{display:none}
+ .dp{padding:90px 0}.dp .vis{height:500px;margin-bottom:50px}.dp .vb{width:58%}.dp .ph2{left:auto;right:0;width:44%;height:230px}
+ .lv{padding:110px 0 90px}.lv h2{margin-bottom:30px}.lv .vis{margin-top:46px}.lv .ph{height:400px}
+ .canais{margin-top:50px}
+ .ct{padding:90px 0}.ct .topo{display:block}.ct .base{margin-top:16px}
+ .grade{grid-template-columns:1fr;gap:22px}.cota .pra{min-height:0}
+ .rg{padding:30px 0 100px}.mesa-svg{margin-top:40px}
+ .fim{padding:110px 0 80px}.fim h2{font-size:42px}.cts{grid-template-columns:1fr}.fim .vis{height:400px;margin-top:50px}.fim .ph{height:360px}
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--noite); color: var(--creme); font-family: var(--texto); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.palco-wrap { position: relative; width: 100%; overflow: hidden; }
-.palco { width: 1600px; position: absolute; top: 0; left: 0; transform-origin: top left; }
-.slide { position: relative; width: 1600px; height: 900px; overflow: hidden; background: var(--noite); }
-.slide + .slide { border-top: 1px solid rgba(201,164,92,.18); }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; line-height: 1.04; text-wrap: balance; }
-p { margin: 0; }
-.rot { font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--dourado); font-weight: 600; }
-.pad { position: absolute; inset: 0; padding: 80px 110px 100px; }
-
-/* entrada dos elementos */
-.e { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
-.ativo .e { opacity: 1; transform: none; }
-.ativo .e1 { transition-delay: .15s; } .ativo .e2 { transition-delay: .35s; } .ativo .e3 { transition-delay: .55s; } .ativo .e4 { transition-delay: .75s; } .ativo .e5 { transition-delay: .95s; } .ativo .e6 { transition-delay: 1.15s; }
-
-/* fotos em sangria com Ken Burns */
-.bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.12); transition: transform 9s ease-out; }
-.ativo .bg { transform: scale(1); }
-.veu { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,19,14,.94) 0%, rgba(8,19,14,.78) 42%, rgba(8,19,14,.15) 100%); }
-.veu.baixo { background: linear-gradient(0deg, rgba(8,19,14,.95) 0%, rgba(8,19,14,.55) 45%, rgba(8,19,14,.1) 100%); }
-
-/* 1 capa */
-.capa .logo { position: absolute; top: 70px; left: 110px; height: 150px; }
-.capa .meio { position: absolute; left: 110px; bottom: 120px; width: 900px; display: grid; gap: 28px; }
-.capa h1 { font-size: 104px; font-weight: 300; }
-.capa .sub { font-size: 24px; color: #DCD3BC; max-width: 640px; line-height: 1.5; }
-.capa .canto { position: absolute; right: 110px; bottom: 120px; text-align: right; font-size: 15px; color: var(--nevoa); line-height: 1.8; }
-.capa .canto b { color: var(--creme); font-weight: 600; }
-
-/* frases grandes */
-.frase { display: grid; align-content: center; gap: 40px; height: 100%; max-width: 1200px; }
-.frase h2 { font-size: 78px; font-weight: 300; }
-.frase .apoio { font-size: 26px; line-height: 1.55; color: #D2C9B1; max-width: 900px; }
-.gancho { font-family: var(--display); font-size: 34px; color: var(--dourado); }
-.fio { width: 120px; height: 2px; background: var(--dourado); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .3s; }
-.ativo .fio { transform: scaleX(1); }
-
-/* origem */
-.origem { display: grid; grid-template-columns: 1.1fr .9fr; height: 100%; }
-.origem .txt { padding: 80px 80px 100px 110px; display: grid; align-content: center; gap: 34px; }
-.origem h2 { font-size: 72px; font-weight: 300; }
-.origem .apoio { font-size: 23px; line-height: 1.6; color: #D2C9B1; }
-.stats { display: grid; grid-template-columns: repeat(3, auto); gap: 56px; justify-content: start; }
-.stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 76px; color: var(--dourado); line-height: 1; font-variant-numeric: tabular-nums; }
-.stats span { font-size: 16px; color: var(--nevoa); }
-.origem .foto { position: relative; overflow: hidden; }
-
-/* noite com vídeo */
-.noite { display: grid; grid-template-columns: 1fr 380px; gap: 70px; height: 100%; padding: 70px 110px 90px; align-items: center; }
-.noite .txt { display: grid; gap: 30px; }
-.noite h2 { font-size: 70px; font-weight: 300; }
-.noite .apoio { font-size: 23px; line-height: 1.6; color: #D2C9B1; }
-.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.mini figure { margin: 0; overflow: hidden; }
-.mini img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
-.mini figcaption { font-size: 14px; color: var(--nevoa); padding-top: 8px; }
-.mini figcaption b { display: block; color: var(--creme); font-family: var(--display); font-weight: 400; font-size: 19px; }
-.vid { position: relative; margin: 0; height: 680px; aspect-ratio: 9/16; justify-self: end; border: 1px solid rgba(201,164,92,.35); }
-.vid video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; background: var(--verde); }
-.ampliar { position: absolute; left: 14px; bottom: 14px; font: inherit; font-size: 14px; font-weight: 600; padding: 10px 14px; border: 1px solid var(--dourado); background: rgba(8,19,14,.75); color: var(--creme); cursor: pointer; }
-.ampliar:hover, .ampliar:focus-visible { background: var(--dourado); color: var(--noite); outline: none; }
-
-/* números */
-.nums { height: 100%; padding: 70px 110px 90px; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; }
-.nums h2 { font-size: 64px; font-weight: 300; }
-.graf { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 22px; }
-.card { background: var(--verde); border: 1px solid rgba(201,164,92,.25); padding: 34px 30px; display: grid; gap: 10px; align-content: start; }
-.card .n { font-family: var(--display); font-size: 92px; color: var(--dourado); line-height: 1; font-variant-numeric: tabular-nums; }
-.card .l { font-size: 19px; color: #E7DFC9; }
-.card .nota { font-size: 13px; color: var(--nevoa); }
-.pontos { display: grid; grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 8px; margin-top: 18px; }
-.pontos.q { grid-template-columns: repeat(auto-fill, minmax(13px, 1fr)); gap: 5px; }
-.pontos i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--dourado); opacity: .1; transform: scale(.3); transition: opacity .3s, transform .45s cubic-bezier(.2,.7,.2,1.5); }
-.pontos.q i { border-radius: 2px; }
-.pontos i.on { opacity: 1; transform: scale(1); }
-.barras { display: grid; gap: 40px; align-content: center; }
-.trilho { height: 18px; background: rgba(244,238,223,.07); margin-top: 10px; }
-.trilho i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #9C7C38, var(--dourado) 70%, var(--dourado-claro)); transition: width 2.2s cubic-bezier(.2,.7,.2,1) .3s; }
-.ativo .trilho i { width: var(--w); }
-.nums .rodape { font-size: 15px; color: var(--nevoa); }
-
-/* depoimentos */
-.depo { display: grid; grid-template-columns: 380px 1fr; gap: 80px; height: 100%; padding: 70px 110px 90px; align-items: center; }
-.depo .vid { justify-self: start; }
-.depo .lado { display: grid; gap: 30px; }
-.depo h2 { font-size: 60px; font-weight: 300; }
-.quotes { display: grid; gap: 18px; }
-.quotes blockquote { margin: 0; padding: 22px 26px; border-left: 2px solid var(--dourado); background: rgba(14,42,30,.6); display: grid; gap: 8px; }
-.quotes .tag { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dourado); font-weight: 700; }
-.quotes p { font-family: var(--display); font-size: 25px; line-height: 1.4; }
-.quotes cite { font-style: normal; font-size: 15px; color: var(--nevoa); }
-.depo .rodape { font-size: 15px; color: var(--nevoa); }
-.depo .rodape b { color: #E7DFC9; font-weight: 600; }
-
-/* o que a marca ganha */
-.ganha { height: 100%; padding: 70px 110px 90px; display: grid; grid-template-rows: auto 1fr; gap: 50px; }
-.ganha h2 { font-size: 64px; font-weight: 300; max-width: 1150px; }
-.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.tres div { border-top: 2px solid var(--dourado); padding-top: 24px; display: grid; gap: 14px; align-content: start; }
-.tres b { font-family: var(--display); font-weight: 400; font-size: 34px; }
-.tres span { font-size: 19px; line-height: 1.6; color: #D2C9B1; }
-.canais { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-.canais { gap: 14px; }
-.canais span { background: var(--dourado); color: var(--noite); padding: 14px 22px; font-size: 18px; font-weight: 700; letter-spacing: .01em; }
-.canais span b { font-family: var(--display); font-weight: 500; font-size: 26px; margin-right: 6px; }
-
-/* cotas */
-.cotas { height: 100%; padding: 56px 90px 70px; display: grid; grid-template-rows: auto 1fr auto; gap: 30px; }
-.cotas .topo { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
-.cotas h2 { font-size: 58px; font-weight: 300; }
-.cotas .base { font-size: 15px; color: var(--nevoa); max-width: 520px; text-align: right; line-height: 1.6; }
-.grade { display: grid; grid-template-columns: 1fr 1fr 1fr 1.06fr; gap: 16px; }
-.cota { background: var(--verde); border: 1px solid rgba(201,164,92,.25); padding: 26px 28px 24px; display: grid; grid-template-rows: auto auto auto auto 1fr; gap: 14px; position: relative; }
-.cota.top { background: linear-gradient(180deg, #17402C, var(--verde)); border-color: var(--dourado); }
-.cota .nome { font-family: var(--display); font-size: 34px; }
-.cota .pra { font-size: 14.5px; color: var(--nevoa); }
-.mais-prod { font-size: 14px; color: var(--dourado); font-weight: 600; margin-top: 6px; }
-.cota .preco { font-family: var(--display); font-size: 42px; color: var(--dourado); font-variant-numeric: tabular-nums; line-height: 1; }
-.cota .preco.oculto { font-family: var(--texto); font-size: 18px; color: var(--nevoa); padding: 14px 0 12px; }
-.cota .preco.revelado { animation: brilho 1.4s ease both; }
-@keyframes brilho { 0% { opacity: 0; letter-spacing: .1em; } 100% { opacity: 1; letter-spacing: 0; } }
-.selo { justify-self: start; display: inline-flex; align-items: baseline; gap: 6px; background: var(--dourado); color: var(--noite); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 9px 14px; white-space: nowrap; }
-.selo b { font-family: var(--display); font-size: 24px; letter-spacing: 0; line-height: 1; }
-.cota.top .selo { background: var(--dourado-claro); }
-.codigo { position: absolute; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; }
-.cota .preco small { font-family: var(--texto); font-size: 15px; color: var(--nevoa); margin-left: 6px; }
-.cota ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; align-content: start; font-size: 14px; line-height: 1.4; color: #E7DFC9; }
-.cota li { padding-left: 18px; position: relative; }
-.cota li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 1.5px; background: var(--dourado); }
-.cota li.mais { padding-left: 0; color: var(--dourado); font-weight: 600; font-size: 14px; letter-spacing: .04em; }
-.cota li.mais::before { display: none; }
-.vagas { display: flex; align-items: center; gap: 12px; border-top: 1px solid rgba(201,164,92,.2); padding-top: 14px; font-size: 15px; color: #E7DFC9; }
-.vagas .cad { display: flex; gap: 6px; }
-.vagas .cad i { width: 16px; height: 16px; border: 1.5px solid var(--dourado); border-radius: 50%; display: block; }
-.vagas .cad i.on { background: var(--dourado); }
-.cotas .todas { max-width: 1180px; font-size: 15px; color: #D2C9B1; display: flex; gap: 10px 28px; flex-wrap: wrap; }
-.cotas .todas b { color: var(--dourado); font-weight: 600; }
-
-/* escassez */
-.mesa7 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; padding: 80px 110px 100px; gap: 80px; align-items: center; }
-.mesa7 h2 { font-size: 70px; font-weight: 300; }
-.mesa7 .apoio { font-size: 25px; line-height: 1.55; color: #D2C9B1; }
-.mesa-svg { width: 100%; max-width: 620px; justify-self: center; }
-.mesa-svg .cad { fill: none; stroke: var(--dourado); stroke-width: 2; opacity: 0; transition: opacity .4s ease, fill .4s ease; }
-.ativo .mesa-svg .cad { opacity: 1; }
-.mesa-svg .cad.on { fill: var(--dourado); }
-
-/* fim */
-.fim .meio { position: absolute; left: 110px; top: 70px; bottom: 100px; width: 920px; align-content: center; display: grid; gap: 34px; }
-.fim h2 { font-size: 84px; font-weight: 300; }
-.fim .apoio { font-size: 25px; line-height: 1.55; color: #D2C9B1; }
-.contatos { display: grid; grid-template-columns: auto auto; gap: 48px; justify-content: start; }
-.contatos div { display: grid; gap: 4px; border-left: 2px solid var(--dourado); padding-left: 20px; }
-.contatos span { font-size: 15px; color: var(--nevoa); }
-.contatos b { font-family: var(--display); font-weight: 400; font-size: 30px; color: var(--creme); }
-.contatos em { font-style: normal; font-family: var(--display); font-size: 40px; color: var(--dourado); font-variant-numeric: tabular-nums; }
-.contato { display: grid; gap: 6px; font-size: 20px; }
-.contato b { font-family: var(--display); font-weight: 400; font-size: 46px; color: var(--dourado); }
-.equipe { position: absolute; right: 110px; bottom: 100px; text-align: right; font-size: 15px; color: var(--nevoa); line-height: 1.9; }
-.equipe b { color: var(--creme); font-weight: 600; }
-
-p b, .apoio b, .sub b { color: var(--creme); font-weight: 600; }
-/* navegação */
-.nav { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(244,238,223,.06); z-index: 5; }
-.nav i { display: block; height: 100%; background: var(--dourado); width: 0; transition: width .5s ease; }
-.setas { position: fixed; right: 22px; bottom: 20px; display: flex; gap: 8px; z-index: 6; align-items: center; }
-.setas button { font: inherit; font-size: 18px; width: 44px; height: 40px; border: 1px solid rgba(201,164,92,.5); background: rgba(8,19,14,.7); color: var(--creme); cursor: pointer; }
-.setas button:hover, .setas button:focus-visible { background: var(--dourado); color: var(--noite); outline: none; }
-.setas span { font-size: 13px; color: var(--nevoa); min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
-
-/* visor de vídeo 9:16 */
-.visor { position: fixed; inset: 0; z-index: 50; background: rgba(4,10,7,.94); display: grid; place-items: center; padding: 20px; }
-.visor[hidden] { display: none; }
-.visor-caixa { position: relative; height: min(88vh, calc((100vw - 40px) * 16 / 9)); aspect-ratio: 9/16; }
-.visor-caixa video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
-.visor-fechar { position: absolute; top: 0; right: 0; transform: translateY(-110%); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border: 1px solid var(--dourado); background: transparent; color: var(--creme); cursor: pointer; }
-
-@page { size: 1600px 900px; margin: 0; }
-@media print {
-  html, body { background: var(--noite); }
-  .palco-wrap { height: auto !important; overflow: visible; }
-  .palco { position: static; transform: none !important; }
-  .slide { break-after: page; page-break-after: always; border: 0 !important; }
-  .slide:last-child { break-after: auto; page-break-after: auto; }
-  .e, .fio, .bg, .trilho i, .pontos i, .mesa-svg .cad { transition: none !important; }
-  .e { opacity: 1 !important; transform: none !important; }
-  .fio { transform: none !important; }
-  .bg { transform: none !important; }
-  .trilho i { width: var(--w) !important; }
-  .pontos i { opacity: 1 !important; transform: none !important; }
-  .mesa-svg .cad { opacity: 1 !important; fill: var(--dourado) !important; }
-  .ampliar, .visor, .codigo { display: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .e, .bg, .fio, .trilho i, .slide { transition: none !important; }
-}
+@media(prefers-reduced-motion:reduce){.im.rvi:after{display:none}.rv,.sp .wd>span,.im img,.draw,.mesa-svg .cad{transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}html{scroll-behavior:auto}}
+@media print{header{position:static}.rv,.sp .wd>span,.im img{opacity:1!important;transform:none!important}.im.rvi:after{display:none}.draw{stroke-dashoffset:0!important}.vb .snd,.codigo{display:none}}
 </style>
 </head>
 <body>
 
-<div class="palco-wrap"><div class="palco" id="palco">
+<header id="hd"><div class="w hd">
+ <a href="/"><img src="/cozinhagourmet/site/img/cg-escuro.png" alt="Cozinha Gourmet"></a>
+ <nav><a href="#chef">O chef</a><a href="#numeros">Números</a><a href="#cotas">Cotas</a><a href="#contato">Contato</a></nav>
+ <a class="btn btn-g" target="_blank" rel="noopener" href="https://wa.me/5519981410667?text=Ol%C3%A1%21%20Quero%20levar%20minha%20marca%20ao%20Cozinha%20Gourmet.">Falar no WhatsApp</a>
+</div></header>
 
-<!-- 1 -->
-<section class="slide capa" aria-label="Capa">
-  <div class="bg" style="background-image:url('img/chef.jpg');background-size:auto 100%;background-position:right center;background-repeat:no-repeat"></div>
-  <div class="veu"></div>
-  <img class="logo e e1" src="/cozinhagourmet/patrocinio/img/cozinha-logo.png" alt="Cozinha Gourmet · Sabores, Ambientes, Conexões">
-  <div class="meio">
-    <div class="rot e e2">Patrocínio · Próximos episódios</div>
-    <h1 class="e e3">Sua marca à mesa de quem decide.</h1>
-    <p class="sub e e4">Um jantar fechado, um chef convidado, convidados escolhidos um a um e uma câmera que transforma a noite em websérie.</p>
+<!-- capa -->
+<section class="hero">
+ <svg class="hl" viewBox="0 0 1440 900" preserveAspectRatio="none"><path class="line draw" style="--d:.3s" d="M-40 760 C 260 640, 420 860, 700 700 S 1120 300, 1480 120"/><path class="line draw" style="--d:.7s;opacity:.5" d="M-40 800 C 300 700, 480 900, 760 740 S 1160 360, 1480 170"/></svg>
+ <div class="w">
+  <div class="ht">
+   <div class="k rv">Patrocínio · Temporada 1</div>
+   <h1 class="F sp">Sua marca à mesa de quem decide.</h1>
+   <p class="rv" style="--d:.5s">Um jantar fechado, um chef convidado, convidados escolhidos um a um e uma câmera que transforma a noite em websérie.</p>
+   <div class="ctas rv" style="--d:.7s"><a class="btn btn-g" href="#cotas">Ver as cotas <i></i></a><a class="btn btn-o" href="#chef">Conheça o chef</a></div>
   </div>
-</section>
-
-<!-- 2 -->
-<section class="slide" aria-label="O que você está pensando">
-  <div aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:540px;background:linear-gradient(90deg,var(--noite) 0%,rgba(0,0,0,0) 38%),url('img/conversa-ep1.jpg') center 28%/cover no-repeat"></div>
-  <div class="pad"><div class="frase">
-    <div class="rot e e1">Antes de tudo</div>
-    <h2 class="e e2">Você deve estar pensando: mais um evento pedindo patrocínio.</h2>
-    <div class="fio"></div>
-    <p class="apoio e e3">Mais um logo num banner que ninguém lê. Mais uma noite em que a sua marca paga a conta e ninguém lembra do nome dela no dia seguinte. Se fosse só isso, você teria razão em recusar.</p>
-    <p class="gancho e e4">Então vamos falar do que você realmente quer.</p>
-  </div></div>
-</section>
-
-<!-- 3 -->
-<section class="slide" aria-label="O que você procura">
-  <div class="bg" style="background-image:url('img/risos.jpg')"></div>
-  <div class="veu"></div>
-  <div class="pad"><div class="frase">
-    <div class="rot e e1">O que você realmente quer</div>
-    <h2 class="e e2">Parece que você quer mais do que aparecer. Quer ser lembrado por quem compra.</h2>
-    <div class="fio"></div>
-    <p class="apoio e e3">Estar na mesma mesa, na mesma conversa, na mesma noite que a pessoa que decide. E continuar aparecendo para ela depois que a noite acaba.</p>
-    <p class="gancho e e4">É para isso que o <b>Cozinha Gourmet</b> existe.</p>
-  </div></div>
-</section>
-
-<!-- 4 -->
-<section class="slide" aria-label="Origem">
-  <div class="origem">
-    <div class="txt">
-      <div class="rot e e1">De onde vem</div>
-      <h2 class="e e2">Nasceu em Rondonópolis. Hoje está em Campinas e região.</h2>
-      <p class="apoio e e3">O <b>Cozinha Gourmet</b> nasceu em 2018, em Rondonópolis-MT, de uma ideia simples: um chef cozinhando para convidados escolhidos a dedo, com tudo gravado e transformado em programa.</p>
-      <p class="apoio e e4">Hoje ele está em <b>Campinas e região</b>. Cada episódio acontece numa casa diferente, com um chef diferente, apresentação da <b>Wendy Meira</b> e produção da <b>Agência Nexo</b>.</p>
-    </div>
-    <div class="foto"><div class="bg" style="background-image:url('img/cardapio.jpg')"></div></div>
+  <div class="hv">
+   <div class="ring rv" style="--d:.9s"></div>
+   <div class="p1 im rvi" style="--d:.2s"><img src="/cozinhagourmet/patrocinio/img/ep2-chef-empratando.jpg" alt="Chef Luciano Antonello finalizando um prato"></div>
+   <div class="p2 im rvi" data-par=".12" style="--d:.6s"><img src="/cozinhagourmet/patrocinio/img/prato.jpg" alt="Arroz de polvo do episódio 1"></div>
+   <div class="cap rv" style="--d:1s"><b>Chef Luciano Antonello</b>Episódio 2 · Lar Brasileiro</div>
+   <div class="sig S rv" style="--d:1.2s">à mesa</div>
   </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" style="fill:var(--v)"><path d="M0 70 C 360 150, 720 -10, 1080 60 S 1440 90, 1440 90 L1440 140 L0 140 Z"/></svg>
 </section>
 
-<!-- 5 -->
-<section class="slide" aria-label="A noite de 18 de novembro">
-  <div class="noite">
-    <div class="txt">
-      <div class="rot e e1">18 de novembro de 2026</div>
-      <h2 class="e e2">A primeira noite já foi servida.</h2>
-      <p class="apoio e e3">Showroom da <b>Lar Brasileiro</b>, no Cambuí. O chef <b>Ricardo Cleto</b> cozinhando ao vivo, a <b>Wendy Meira</b> conduzindo a noite e tudo gravado com qualidade de cinema. Casa cheia.</p>
-      <div class="mini e e4">
-        <figure><img src="/cozinhagourmet/patrocinio/img/wendy.jpg" alt="Wendy Meira"><figcaption><b>Wendy Meira</b>apresentadora</figcaption></figure>
-        <figure><img src="/cozinhagourmet/patrocinio/img/chef.jpg" alt="Chef Ricardo Cleto"><figcaption><b>Ricardo Cleto</b>chef do episódio</figcaption></figure>
-        <figure><img src="/cozinhagourmet/patrocinio/img/prato.jpg" alt="Arroz de polvo"><figcaption><b>Arroz de polvo</b>prato principal</figcaption></figure>
-      </div>
-    </div>
-    <figure class="vid e e3"><video src="/cozinhagourmet/patrocinio/vid/episodio.mp4" poster="/cozinhagourmet/patrocinio/vid/episodio.jpg" muted loop playsinline preload="metadata"></video><button class="ampliar" type="button">Ampliar com som</button></figure>
+<!-- antes de tudo -->
+<section class="dark at">
+ <div class="ph im rvi"><img src="/cozinhagourmet/patrocinio/img/ep2-convidado.jpg" alt="Convidado conversando à mesa no episódio 2"></div>
+ <div class="w">
+  <div class="tx">
+   <div class="k rv">Antes de tudo</div>
+   <h2 class="F sp">Você deve estar pensando: mais um evento pedindo patrocínio.</h2>
+   <p class="rv" style="--d:.3s">Mais um logo num banner que ninguém lê. Mais uma noite em que a sua marca paga a conta e ninguém lembra do nome dela no dia seguinte. Se fosse só isso, você teria razão em recusar.</p>
+   <p class="gancho rv" style="--d:.5s">Então vamos falar do que você realmente quer.</p>
   </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 90 C 300 20, 640 140, 980 70 S 1360 30, 1440 60 L1440 140 L0 140 Z"/></svg>
 </section>
 
-<!-- 6 -->
-<section class="slide" aria-label="Números">
-  <div class="nums">
-    <div>
-      <div class="rot e e1">O que já rendeu</div>
-      <h2 class="e e2" style="margin-top:14px">Números reais. Sem projeção.</h2>
-    </div>
-    <div class="graf e e3">
-      <div class="card"><div class="n"><span class="cont" data-alvo="43">0</span></div><div class="l">pessoas presentes no jantar</div><div class="pontos" data-qtd="43"></div><div class="nota">cada ponto é uma pessoa</div></div>
-      <div class="card"><div class="n">+<span class="cont" data-alvo="800">0</span></div><div class="l">novos seguidores do programa</div><div class="pontos q" data-qtd="80"></div><div class="nota">cada quadrado são 10 seguidores</div></div>
-      <div class="card barras">
-        <div><div class="n" style="font-size:72px">+<span class="cont" data-alvo="300">0</span> mil</div><div class="l">visualizações dos conteúdos</div><div class="trilho"><i style="--w:100%"></i></div></div>
-        <div><div class="n" style="font-size:72px">+<span class="cont" data-alvo="230">0</span> mil</div><div class="l">pessoas alcançadas</div><div class="trilho"><i style="--w:76.7%"></i></div></div>
-      </div>
-    </div>
-    <p class="rodape e e4">De 28 de outubro a 23 de novembro de 2026. O episódio completo e os próximos cortes ainda vão somar a esses números.</p>
+<!-- o que voce quer + origem -->
+<section class="qr"><div class="w">
+ <div class="col">
+  <div class="a im rvi"><img src="/cozinhagourmet/patrocinio/img/ep2-abraco.jpg" alt="Convidadas se cumprimentando no episódio 2"></div>
+  <div class="c im rvi" style="--d:.25s"><img src="/cozinhagourmet/patrocinio/img/risos.jpg" alt="Convidadas rindo no episódio 1"></div>
+  <div class="b im rvi" data-par=".08" style="--d:.45s"><img src="/cozinhagourmet/patrocinio/img/selfie.jpg" alt="Convidados à mesa no episódio 1"></div>
+  <div class="sig S rv" style="--d:.8s">desde 2018</div>
+ </div>
+ <div class="pt">
+  <div class="k rv">O que você realmente quer</div>
+  <h2 class="F sp">Mais do que aparecer: ser lembrado por quem compra.</h2>
+  <p class="rv" style="--d:.3s">Estar na mesma mesa, na mesma conversa, na mesma noite que a pessoa que decide. E continuar aparecendo para ela depois que a noite acaba. É para isso que o <b>Cozinha Gourmet</b> existe.</p>
+  <div class="pil">
+   <div class="rv" style="--d:.4s"><b>2018</b><span>nasce em Rondonópolis-MT: um chef cozinhando para convidados escolhidos a dedo, com tudo gravado</span></div>
+   <div class="rv" style="--d:.5s"><b>Hoje</b><span>acontece em Campinas e região, com apresentação da Wendy Meira e produção da Agência Nexo</span></div>
+   <div class="rv" style="--d:.6s"><b>Cada noite</b><span>um chef diferente, uma casa parceira e uma mesa que vira websérie</span></div>
   </div>
+ </div>
+</div></section>
+
+<!-- chef em destaque -->
+<section class="chef alt" id="chef">
+ <svg class="wtop" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 0 L1440 0 L1440 40 C 1080 110, 720 10, 360 70 S 0 50, 0 50 Z"/></svg>
+ <div class="w">
+  <div class="vis">
+   <div class="ring rv" style="--d:.8s"></div>
+   <div class="p1 im rvi"><img src="/cozinhagourmet/patrocinio/img/ep2-chef-vinho.jpg" alt="Chef Luciano Antonello provando o vinho"></div>
+   <div class="p2 im rvi" data-par=".1" style="--d:.4s"><img src="/cozinhagourmet/site/img/chef-cozinhando.jpg" alt="Chef Luciano Antonello cozinhando ao vivo"></div>
+  </div>
+  <div class="tx">
+   <div class="k rv">Chef do episódio 2 · 15 de dezembro</div>
+   <h2 class="F sp">Luciano Antonello</h2>
+   <span class="S prato rv" style="--d:.4s">Paella Caipira</span>
+   <p class="rv" style="--d:.5s">Há 28 anos na gastronomia, trabalhou ao lado de grandes chefs. No Cozinha Gourmet, levou a paella de volta às raízes de comida de roça: no lugar dos frutos do mar, as carnes do interior.</p>
+   <div class="tl">
+    <div class="rv" style="--d:.55s"><b>28</b><span>anos de cozinha<small>uma carreira inteira ao lado de grandes nomes da gastronomia</small></span></div>
+    <div class="rv" style="--d:.65s"><b>2005</b><span>La Stella di Identità Italiana<small>reconhecimento a chefs de cozinha italiana fora da Itália</small></span></div>
+    <div class="rv" style="--d:.75s"><b>2020</b><span>Mérito Gastronômico de Campinas</span></div>
+    <div class="rv" style="--d:.85s"><b>Hoje</b><span>Chef Antonello Bistrô e Buffet Antonello<small>Cambuí, Campinas</small></span></div>
+   </div>
+   <div class="ctas rv" style="--d:.9s"><a class="btn btn-o" href="/ep2">Ver o episódio 2 <i></i></a></div>
+  </div>
+ </div>
 </section>
 
-<!-- 7 -->
-<section class="slide" aria-label="Depoimentos">
-  <div class="depo">
-    <figure class="vid e e2"><video src="/cozinhagourmet/patrocinio/vid/gleice.mp4" poster="/cozinhagourmet/patrocinio/vid/gleice.jpg" muted loop playsinline preload="metadata"></video><button class="ampliar" type="button">Ampliar com som</button></figure>
-    <div class="lado">
-      <div class="rot e e1">Não acredite em nós</div>
-      <h2 class="e e2">Acredite em quem estava lá.</h2>
-      <div class="quotes e e3">
-        <blockquote><span class="tag">Nota 10</span><p>O espaço escolhido foi perfeito, ambiente sofisticado e descontraído. Atendimento, comida e muita conexão. Adorei o formato.</p><cite>Milena · convidada</cite></blockquote>
-        <blockquote><span class="tag">Nota 10</span><p>A experiência foi de muito bom gosto. Todos servidos no tempo ideal, desde o atendimento na recepção até a finalização do evento.</p><cite>Fernando · convidado</cite></blockquote>
-        <blockquote><span class="tag">Nota 10</span><p>Achei maravilhoso tudo! Comida, lugar, conexões.</p><cite>Joyce · convidada</cite></blockquote>
-      </div>
-      <p class="rodape e e4">No vídeo, <b>Gleici Alves Maria</b>, da <b>Lar Brasileiro</b>, Casa do Episódio 1. As notas vieram da pesquisa que a <b>Clara</b> fez com os convidados depois do jantar.</p>
-    </div>
+<!-- as noites -->
+<section class="eps">
+  <div class="w">
+  <div class="hdr"><div><div class="k rv">A temporada até aqui</div><h2 class="F sp">Duas noites já servidas.</h2></div><p class="rv" style="--d:.2s">As duas no showroom da Lar Brasileiro, no Cambuí. Chef cozinhando ao vivo, mesa cheia e tudo gravado com qualidade de cinema.</p></div>
+  <div class="duas">
+   <div class="epi">
+    <div class="vb im rvi"><video src="/cozinhagourmet/patrocinio/vid/episodio.mp4" poster="/cozinhagourmet/patrocinio/vid/episodio-chef.jpg" muted loop playsinline preload="metadata"></video><button class="snd">Som</button></div>
+    <div class="rv" style="--d:.2s"><div class="n">01</div><div class="k" style="margin-top:18px">18 de novembro</div><h3>Do Mediterrâneo ao Pacífico</h3><p>Chef Ricardo Cleto · arroz de polvo · 43 pessoas à mesa</p><a class="lk" href="/episodios/lar-brasileiro">Fotos e receitas</a></div>
+   </div>
+   <div class="epi">
+    <div class="vb im rvi" style="--d:.15s"><video src="/cozinhagourmet/site/vid/noite-1.mp4" poster="/cozinhagourmet/site/vid/noite-1.jpg" muted loop playsinline preload="metadata"></video><button class="snd">Som</button></div>
+    <div class="rv" style="--d:.35s"><div class="n">02</div><div class="k" style="margin-top:18px">15 de dezembro</div><h3>Paella Caipira</h3><p>Chef Luciano Antonello · 35 pessoas à mesa</p><a class="lk" href="/ep2">Menu, chef e parceiros</a></div>
+   </div>
   </div>
+  <div class="wendy rv"><div class="im"><img src="/cozinhagourmet/patrocinio/img/wendy.jpg" alt="Wendy Meira"></div><p><b>Wendy Meira</b><br>apresenta as noites, conduz os convidados e conversa com as marcas parceiras diante da câmera.</p></div>
+ </div>
 </section>
 
-<!-- 8 -->
-<section class="slide" aria-label="O que sua marca ganha">
-  <div class="bg" style="background-image:url('img/selfie.jpg'); opacity:.18"></div>
-  <div class="ganha">
-    <div>
-      <div class="rot e e1">O que sua marca leva</div>
-      <h2 class="e e2" style="margin-top:14px">A noite acaba às 22h. A sua marca continua no ar.</h2>
-    </div>
-    <div>
-      <div class="tres e e3">
-        <div><b>O público certo</b><span>Convidados escolhidos um a um: arquitetos, designers, empresários e influenciadores de Campinas e região.</span></div>
-        <div><b>A marca em cena</b><span>Exposição na noite, presença no episódio e, nas cotas maiores, produto em cena e a apresentadora falando da sua marca.</span></div>
-        <div><b>Conteúdo que fica com você</b><span>Um filme da sua marca, gravado durante o jantar com qualidade de cinema, pronto para as suas redes.</span></div>
-      </div>
-      <div class="rot e e4" style="margin-top:44px">Para onde o episódio vai</div>
-      <div class="canais e e4" style="margin-top:16px">
-        <span>Episódio completo na websérie</span><span><b>16</b>cortes por episódio</span><span>Influenciadores antes, durante e depois</span><span>Publicações das marcas parceiras</span><span>Impulsionamento para bairros e condomínios de alto padrão</span>
-      </div>
-    </div>
+<!-- numeros -->
+<section class="dark nm" id="numeros">
+ <svg class="wtop" viewBox="0 0 1440 110" preserveAspectRatio="none" style="fill:var(--cr)"><path d="M0 0 L1440 0 L1440 60 C 1100 0, 760 110, 380 50 S 0 80, 0 80 Z"/></svg>
+ <div class="w" style="padding-top:150px">
+  <div class="k rv">O que já rendeu</div>
+  <h2 class="F sp">Números reais. Sem projeção.</h2>
+  <p class="nt rv" style="--d:.2s">Medidos no Instagram do programa. O episódio completo e os cortes de cada noite ainda vão somar a esses números.</p>
+  <div class="lin rv" style="--d:.3s">
+   <div class="ep"><b>Episódio 1</b><span>28/10 a 23/11/2026</span></div>
+   <div class="c"><b class="cnt" data-n="43">43</b><span>pessoas à mesa</span></div>
+   <div class="c"><b class="cnt" data-n="800" data-p="+">+800</b><span>novos seguidores</span></div>
+   <div class="c"><b class="cnt" data-n="300" data-p="+" data-s=" mil">+300 mil</b><span>visualizações</span></div>
+   <div class="c"><b class="cnt" data-n="230" data-p="+" data-s=" mil">+230 mil</b><span>pessoas alcançadas</span></div>
   </div>
+  <div class="lin rv" style="--d:.45s">
+   <div class="ep"><b>Episódio 2</b><span>até 18/12/2026</span></div>
+   <div class="c"><b class="cnt" data-n="35">35</b><span>pessoas à mesa</span></div>
+   <div class="vz"><span>Episódio completo e cortes ainda em produção.</span></div>
+   <div class="c"><b class="cnt" data-n="430" data-p="+" data-s=" mil">+430 mil</b><span>visualizações</span></div>
+   <div class="c"><b class="cnt" data-n="370" data-p="+" data-s=" mil">+370 mil</b><span>pessoas alcançadas</span></div>
+  </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 70 C 360 150, 720 -10, 1080 60 S 1440 90, 1440 90 L1440 140 L0 140 Z"/></svg>
 </section>
 
-<!-- 9 -->
-<section class="slide" aria-label="Cotas">
-  <div class="cotas">
-    <div class="topo">
-      <div>
-        <div class="rot e e1">Como sua marca senta à mesa</div>
-        <h2 class="e e2" style="margin-top:12px">Onze lugares por episódio.</h2>
-      </div>
-      <p class="base e e2">Os nomes vêm do que o programa entrega: ingredientes, sabores, ambientes e conexões. Quanto mais conexão, mais protagonismo.</p>
-      <input class="codigo" id="codigo" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Código">
-    </div>
-    <div class="grade e e3">
-      <div class="cota">
-        <div class="selo"><b>4</b> patrocinadores por episódio</div>
-        <div class="nome">Ingredientes</div>
-        <div class="pra">Para a marca que entra com o que faz de melhor.</div>
-        <div><div class="preco oculto" data-i="3">Valor em conversa</div>
-        <div class="mais-prod">+ seu produto ou serviço na noite</div></div>
-        <ul>
-          <li>Seu produto ou serviço em uso no jantar: sobremesa, decoração, bebida, flores e o que mais fizer sentido</li>
-          <li>Crédito da sua marca durante a noite</li>
-          <li>Logo nos créditos do episódio</li>
-          <li>2 convites para o jantar</li>
-        </ul>
-      </div>
-      <div class="cota">
-        <div class="selo"><b>2</b> patrocinadores por episódio</div>
-        <div class="nome">Sabores</div>
-        <div class="pra">Para estar presente e ser vista por quem decide.</div>
-        <div class="preco oculto" data-i="0">Valor em conversa</div>
-        <ul>
-          <li>Filme da sua marca de 30 segundos, gravado durante o jantar</li>
-          <li>Logo nos créditos do episódio</li>
-          <li>2 convites para o jantar</li>
-        </ul>
-
-      </div>
-      <div class="cota">
-        <div class="selo"><b>3</b> patrocinadores por episódio</div>
-        <div class="nome">Ambientes</div>
-        <div class="pra">Protagonismo e conteúdo para usar depois.</div>
-        <div class="preco oculto" data-i="1">Valor em conversa</div>
-        <ul>
-          <li class="mais">Tudo da Sabores, mais:</li>
-          <li>Filme da sua marca de 1 minuto</li>
-          <li>Espaço de exposição em posição de destaque</li>
-          <li>Produto em cena durante o episódio</li>
-          <li>Menção nos stories do programa</li>
-          <li>1 corte do episódio com a sua marca, para as suas redes</li>
-          <li>Relatório de alcance da edição</li>
-          <li>2 convites para o jantar</li>
-        </ul>
-
-      </div>
-      <div class="cota top">
-        <div class="selo"><b>2</b> patrocinadores por episódio</div>
-        <div class="nome">Conexões</div>
-        <div class="pra">A marca que apresenta a edição.</div>
-        <div class="preco oculto" data-i="2">Valor em conversa</div>
-        <ul>
-          <li class="mais">Tudo da Ambientes, mais:</li>
-          <li>Filme da sua marca de 1min30, com produção dedicada</li>
-          <li>"[Sua marca] apresenta" na abertura e no encerramento do episódio</li>
-          <li>A Wendy fala sobre a sua marca durante o episódio</li>
-          <li>Bate-bola da Wendy com o responsável pela empresa</li>
-          <li>Fala de boas-vindas aos convidados</li>
-          <li>3 convites para o jantar</li>
-        </ul>
-
-      </div>
-    </div>
-    <div class="todas e e4"><span><b>Em todas:</b> exposição e demonstração de produtos na noite</span><span>brindes e materiais para os convidados</span><span>logo no cardápio</span><span>presença no episódio da websérie</span></div>
+<!-- depoimentos -->
+<section class="dp"><div class="w">
+ <div class="vis">
+  <div class="vb im rvi"><video src="/cozinhagourmet/patrocinio/vid/gleice.mp4" poster="/cozinhagourmet/patrocinio/vid/gleice.jpg" muted loop playsinline preload="metadata"></video><button class="snd">Som</button></div>
+  <div class="ph2 im rvi" data-par=".08" style="--d:.3s"><img src="/cozinhagourmet/patrocinio/img/ep2-convidados.jpg" alt="Convidados à mesa no episódio 2" style="object-position:48% center"></div>
+ </div>
+ <div class="tx">
+  <div class="k rv">Não acredite em nós</div>
+  <h2 class="F sp">Acredite em quem estava lá.</h2>
+  <div class="qs">
+   <blockquote class="rv" style="--d:.2s"><p>“O espaço escolhido foi perfeito, ambiente sofisticado e descontraído. Atendimento, comida e muita conexão. Adorei o formato.”</p><cite>Milena · Influenciadora · nota 10</cite></blockquote>
+   <blockquote class="rv" style="--d:.3s"><p>“A experiência foi de muito bom gosto. Tudo servido no tempo ideal, da recepção ao fim do evento.”</p><cite>Fernando · Convidado · nota 10</cite></blockquote>
+   <blockquote class="rv" style="--d:.4s"><p>“Achei maravilhoso tudo! Comida, lugar, conexões.”</p><cite>Joyce · Convidada · nota 10</cite></blockquote>
   </div>
+  <p class="nota rv" style="--d:.5s">No vídeo, <b>Gleici Alves Maria</b>, da <b>Lar Brasileiro</b>. As notas vieram da pesquisa que a Clara fez com os convidados depois do jantar.</p>
+ </div>
+</div></section>
+
+<!-- o que a marca leva -->
+<section class="lv alt">
+ <svg class="wtop" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 0 L1440 0 L1440 60 C 1100 0, 760 110, 380 50 S 0 80, 0 80 Z"/></svg>
+ <div class="w">
+  <div class="tx">
+   <div class="k rv">O que sua marca leva</div>
+   <h2 class="F sp">A noite acaba às 22h. A sua marca continua no ar.</h2>
+   <div class="tres">
+    <div class="rv" style="--d:.2s"><i>01</i><span><b>O público certo</b>Convidados escolhidos um a um: arquitetos, designers, empresários e influenciadores de Campinas e região.</span></div>
+    <div class="rv" style="--d:.3s"><i>02</i><span><b>A marca em cena</b>Exposição na noite, presença no episódio e, nas cotas maiores, produto em cena e a apresentadora falando da sua marca.</span></div>
+    <div class="rv" style="--d:.4s"><i>03</i><span><b>Conteúdo que fica com você</b>Um filme da sua marca, gravado durante o jantar com qualidade de cinema, pronto para as suas redes.</span></div>
+   </div>
+  </div>
+  <div class="vis">
+   <div class="ph im rvi"><img src="/cozinhagourmet/patrocinio/img/ep2-elana.jpg" alt="Elana Alves apresentando seus produtos no episódio 2"></div>
+   <p class="cap rv" style="--d:.3s"><b>Elana Alves Confeitaria</b>Parceira do episódio 2: a sobremesa na mesa e o produto diante da câmera.</p>
+  </div>
+  <div class="canais">
+   <div class="k rv">Para onde o episódio vai</div>
+   <div class="chips rv" style="--d:.15s"><span>Episódio completo na websérie</span><span><b>16</b>cortes por episódio</span><span>Influenciadores antes, durante e depois</span><span>Publicações das marcas parceiras</span><span>Impulsionamento para bairros e condomínios de alto padrão</span></div>
+  </div>
+ </div>
 </section>
 
-<!-- 10 -->
-<section class="slide" aria-label="Um segmento por episódio">
-  <div class="mesa7">
-    <div style="display:grid; gap:34px">
-      <div class="rot e e1">A regra da mesa</div>
-      <h2 class="e e2">Uma marca por segmento. Quando o seu fecha, fecha.</h2>
-      <div class="fio"></div>
-      <p class="apoio e e3">Seria um absurdo garantir o seu segmento agora, antes que outra marca da sua área sente no seu lugar?</p>
-    </div>
-    <svg class="mesa-svg e e2" viewBox="0 0 600 420" aria-label="Mesa com onze lugares">
-      <rect x="110" y="150" width="380" height="120" rx="60" fill="#0E2A1E" stroke="#C9A45C" stroke-width="1.5"/>
-      <text x="300" y="218" text-anchor="middle" fill="#A9A08A" font-family="Manrope, sans-serif" font-size="16" letter-spacing="3">11 LUGARES</text>
-      <circle class="cad" cx="160" cy="105" r="20"/><circle class="cad" cx="230" cy="105" r="20"/><circle class="cad" cx="300" cy="105" r="20"/><circle class="cad" cx="370" cy="105" r="20"/><circle class="cad" cx="440" cy="105" r="20"/><circle class="cad" cx="535" cy="210" r="20"/><circle class="cad" cx="440" cy="315" r="20"/><circle class="cad" cx="370" cy="315" r="20"/><circle class="cad" cx="300" cy="315" r="20"/><circle class="cad" cx="230" cy="315" r="20"/><circle class="cad" cx="160" cy="315" r="20"/>
-    </svg>
+<!-- cotas -->
+<section class="ct" id="cotas"><div class="w">
+ <div class="topo">
+  <div><div class="k rv">Como sua marca senta à mesa</div><h2 class="F sp">Onze lugares por episódio.</h2></div>
+  <p class="base rv" style="--d:.2s">Os nomes vêm do que o programa entrega: ingredientes, sabores, ambientes e conexões. Quanto mais conexão, mais protagonismo.</p>
+  <input class="codigo" id="codigo" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Código">
+ </div>
+ <div class="grade">
+  <div class="cota rv">
+   <div class="selo"><b>4</b>patrocinadores por episódio</div>
+   <div class="nome">Ingredientes</div>
+   <div class="pra">Para a marca que entra com o que faz de melhor.</div>
+   <div class="preco oculto" data-i="3">Valor em conversa</div>
+   <div class="mais-prod">+ seu produto ou serviço na noite</div>
+   <ul>
+    <li>Seu produto ou serviço em uso no jantar: sobremesa, decoração, bebida, flores e o que mais fizer sentido</li>
+    <li>Crédito da sua marca durante a noite</li>
+    <li>Logo nos créditos do episódio</li>
+    <li>2 convites para o jantar</li>
+   </ul>
   </div>
+  <div class="cota rv" style="--d:.1s">
+   <div class="selo"><b>2</b>patrocinadores por episódio</div>
+   <div class="nome">Sabores</div>
+   <div class="pra">Para estar presente e ser vista por quem decide.</div>
+   <div class="preco oculto" data-i="0">Valor em conversa</div>
+   <ul>
+    <li>Filme da sua marca de 30 segundos, gravado durante o jantar</li>
+    <li>Logo nos créditos do episódio</li>
+    <li>2 convites para o jantar</li>
+   </ul>
+  </div>
+  <div class="cota rv" style="--d:.2s">
+   <div class="selo"><b>3</b>patrocinadores por episódio</div>
+   <div class="nome">Ambientes</div>
+   <div class="pra">Protagonismo e conteúdo para usar depois.</div>
+   <div class="preco oculto" data-i="1">Valor em conversa</div>
+   <ul>
+    <li class="mais">Tudo da Sabores, mais:</li>
+    <li>Filme da sua marca de 1 minuto</li>
+    <li>Espaço de exposição em posição de destaque</li>
+    <li>Produto em cena durante o episódio</li>
+    <li>Menção nos stories do programa</li>
+    <li>1 corte do episódio com a sua marca, para as suas redes</li>
+    <li>Relatório de alcance da edição</li>
+    <li>2 convites para o jantar</li>
+   </ul>
+  </div>
+  <div class="cota top rv" style="--d:.3s">
+   <div class="selo"><b>2</b>patrocinadores por episódio</div>
+   <div class="nome">Conexões</div>
+   <div class="pra">A marca que apresenta a edição.</div>
+   <div class="preco oculto" data-i="2">Valor em conversa</div>
+   <ul>
+    <li class="mais">Tudo da Ambientes, mais:</li>
+    <li>Filme da sua marca de 1min30, com produção dedicada</li>
+    <li>"[Sua marca] apresenta" na abertura e no encerramento do episódio</li>
+    <li>A Wendy fala sobre a sua marca durante o episódio</li>
+    <li>Bate-bola da Wendy com o responsável pela empresa</li>
+    <li>Fala de boas-vindas aos convidados</li>
+    <li>3 convites para o jantar</li>
+   </ul>
+  </div>
+ </div>
+ <div class="todas rv"><span><b>Em todas:</b> exposição e demonstração de produtos na noite</span><span>brindes e materiais para os convidados</span><span>logo no cardápio</span><span>presença no episódio da websérie</span></div>
+</div></section>
+
+<!-- regra da mesa -->
+<section class="rg"><div class="w">
+ <div class="tx">
+  <div class="k rv">A regra da mesa</div>
+  <h2 class="F sp">Uma marca por segmento. Quando o seu fecha, fecha.</h2>
+  <p class="rv" style="--d:.3s">Seria um absurdo garantir o seu segmento agora, antes que outra marca da sua área sente no seu lugar?</p>
+  <span class="S rv" style="--d:.5s">onze lugares</span>
+ </div>
+ <svg class="mesa-svg" id="mesa" viewBox="0 0 600 420" aria-label="Mesa com onze lugares">
+  <rect x="110" y="150" width="380" height="120" rx="60" fill="#EFE5CF" stroke="#C9A45C" stroke-width="1.5"/>
+  <text x="300" y="217" text-anchor="middle" fill="#9A7A3A" font-family="M, sans-serif" font-size="15" letter-spacing="4">11 LUGARES</text>
+  <circle class="cad" cx="160" cy="105" r="20"/><circle class="cad" cx="230" cy="105" r="20"/><circle class="cad" cx="300" cy="105" r="20"/><circle class="cad" cx="370" cy="105" r="20"/><circle class="cad" cx="440" cy="105" r="20"/><circle class="cad" cx="535" cy="210" r="20"/><circle class="cad" cx="440" cy="315" r="20"/><circle class="cad" cx="370" cy="315" r="20"/><circle class="cad" cx="300" cy="315" r="20"/><circle class="cad" cx="230" cy="315" r="20"/><circle class="cad" cx="160" cy="315" r="20"/>
+ </svg>
+</div></section>
+
+<!-- proximo passo -->
+<section class="dark fim" id="contato">
+ <svg class="wtop" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 0 L1440 0 L1440 40 C 1080 110, 720 10, 360 70 S 0 50, 0 50 Z"/></svg>
+ <div class="w">
+  <div class="tx">
+   <div class="k rv">Próximo passo</div>
+   <h2 class="F sp">Como a gente faz isso funcionar para a sua marca?</h2>
+   <p class="rv" style="--d:.3s">Você conta o que a sua marca precisa. A gente mostra em qual episódio e em qual cota ela vai render mais, e reserva o seu segmento.</p>
+   <div class="prox rv" style="--d:.4s"><b>Episódio 3</b>26 de janeiro de 2027 · Campinas</div>
+   <div class="cts rv" style="--d:.5s">
+    <a target="_blank" rel="noopener" href="https://wa.me/5519981410667?text=Ol%C3%A1%2C%20Jonei%21%20Quero%20levar%20minha%20marca%20ao%20Cozinha%20Gourmet."><span>Fale direto comigo</span><b>Jonei Lima</b><em>(19) 98141-0667</em></a>
+    <a target="_blank" rel="noopener" href="https://wa.me/5519998913081?text=Ol%C3%A1%2C%20Clara%21%20Quero%20agendar%20uma%20conversa%20sobre%20patroc%C3%ADnio%20do%20Cozinha%20Gourmet."><span>Ou agende com a Clara</span><b>Clara</b><em>(19) 99891-3081</em></a>
+   </div>
+  </div>
+  <div class="vis">
+   <div class="ph im rvi"><img src="/cozinhagourmet/patrocinio/img/ep2-mesa.jpg" alt="Mesa de convidados no episódio 2"></div>
+   <div class="sig S rv" style="--d:.6s">até a próxima mesa</div>
+  </div>
+ </div>
 </section>
-
-<!-- 11 -->
-<section class="slide fim" aria-label="Próximo passo">
-  <div class="bg" style="background-image:url('img/sorriso.jpg')"></div>
-  <div class="veu"></div>
-  <div class="meio">
-    <div class="rot e e1">Próximo passo</div>
-    <h2 class="e e2">Como a gente faz isso funcionar para a sua marca?</h2>
-    <p class="apoio e e3">Você conta o que a sua marca precisa. A gente mostra em qual episódio e em qual cota ela vai render mais, e reserva o seu segmento.</p>
-    <div class="contatos e e4">
-      <div><span>Fale direto comigo</span><b>Jonei Lima</b><em>(19) 98141-0667</em></div>
-      <div><span>Ou agende com a Clara, no WhatsApp</span><b>Clara</b><em>(19) 99891-3081</em></div>
-    </div>
-  </div>
-  <div class="equipe e e5"><b>Agência Nexo</b><br>Jonei Lima · estratégia e publicidade<br>Jonata Coradini · direção, fotografia e edição<br>Vinicius Baumgartner · comercial</div>
-</section>
-
-</div></div>
-
-<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Vídeo ampliado" hidden>
-  <div class="visor-caixa">
-    <video id="visorVideo" controls playsinline controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video>
-    <button class="visor-fechar" id="visorFechar" type="button" aria-label="Fechar vídeo">Fechar</button>
-  </div>
-</div>
+<footer><div class="w"><span>Cozinha Gourmet · Realização Agência Nexo · Produção Coradini · Tecnologia ORBI IA</span><span><a href="/">programacozinhagourmet.com.br</a></span></div></footer>
 
 <script>
-(function () {
-  var wrap = document.querySelector('.palco-wrap'), palco = document.getElementById('palco');
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function escala() {
-    var sc = Math.min(1, wrap.clientWidth / 1600) || 1;
-    if (innerWidth > 1600) sc = innerWidth / 1600;
-    palco.style.transform = 'scale(' + sc + ')';
-    wrap.style.height = (palco.offsetHeight * sc) + 'px';
-  }
-  addEventListener('resize', escala); escala();
+// títulos palavra por palavra
+document.querySelectorAll('.sp').forEach(el=>{const t=el.textContent.trim().split(/\s+/);el.innerHTML=t.map((w,i)=>`<span class="wd"><span style="transition-delay:${i*.07}s">${w}</span></span>`).join(' ')});
+document.querySelectorAll('.draw').forEach(p=>p.style.setProperty('--len',Math.ceil(p.getTotalLength())));
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,estatico=location.hash==='#estatico';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.sp,.im,.draw').forEach(el=>io.observe(el));
+if(estatico)document.querySelectorAll('.rv,.sp,.im,.draw').forEach(el=>el.classList.add('on'));
+// header e parallax
+const hd=document.getElementById('hd'),par=[...document.querySelectorAll('[data-par]')];
+let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{hd.classList.toggle('sc',scrollY>40);
+ if(!calmo)par.forEach(el=>{const r=el.getBoundingClientRect();el.style.translate=`0 ${-(r.top-innerHeight/2)*el.dataset.par}px`});tk=false})},{passive:true});
+// contagem
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,p=el.dataset.p||'',sx=el.dataset.s||'',t0=performance.now();
+ (function f(t){const k=Math.min(1,(t-t0)/1800),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+sx;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+if(!estatico&&!calmo)document.querySelectorAll('.cnt').forEach(el=>cio.observe(el));
+// mesa: cadeiras acendem uma a uma
+const cads=[...document.querySelectorAll('.mesa-svg .cad')];
+const mio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;mio.disconnect();cads.forEach((c,i)=>setTimeout(()=>c.classList.add('on'),calmo?0:400+i*240))}),{threshold:.4});
+if(estatico)cads.forEach(c=>c.classList.add('on'));
+mio.observe(document.getElementById('mesa'));
+// vídeos: tocam mudos quando aparecem; toque liga o som
+const vids=[...document.querySelectorAll('.vb video')];
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.35});
+vids.forEach(v=>{vio.observe(v);const b=v.parentElement.querySelector('.snd');
+ v.parentElement.addEventListener('click',()=>{const on=v.muted;vids.forEach(o=>{o.muted=true;o.parentElement.querySelector('.snd').textContent='Som'});v.muted=!on;if(on){v.currentTime=0;v.play()}b.textContent=on?'Mudo':'Som'})});
 
-  document.querySelectorAll('.pontos').forEach(function (g) {
-    for (var i = 0; i < +g.dataset.qtd; i++) g.appendChild(document.createElement('i'));
-  });
-  function finalizar() {
-    slides.forEach(function (sl) { sl.classList.add('ativo'); });
-    document.querySelectorAll('.cont').forEach(function (c) { c.textContent = (+c.dataset.alvo).toLocaleString('pt-BR'); c.dataset.feito = 1; });
-    document.querySelectorAll('.pontos i, .mesa-svg .cad').forEach(function (x) { x.classList.add('on'); });
-  }
-  addEventListener('beforeprint', finalizar);
-  if (window.matchMedia) { var mp = matchMedia('print'); if (mp.addEventListener) mp.addEventListener('change', function (e) { if (e.matches) finalizar(); }); }
-
-  function contar(el) {
-    if (el.dataset.feito) return; el.dataset.feito = 1;
-    var alvo = +el.dataset.alvo, t0 = performance.now(), dur = 1800;
-    if (calmo) { el.textContent = alvo.toLocaleString('pt-BR'); return; }
-    (function f(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(alvo * e).toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(f); })(t0);
-  }
-  function entrar(sl) {
-    if (sl.dataset.visto) return; sl.dataset.visto = 1;
-    sl.classList.add('ativo');
-    sl.querySelectorAll('.cont').forEach(contar);
-    sl.querySelectorAll('.pontos').forEach(function (g) {
-      var ps = g.querySelectorAll('i'), passo = 1600 / ps.length;
-      ps.forEach(function (p, i) { if (calmo) p.classList.add('on'); else setTimeout(function () { p.classList.add('on'); }, 500 + i * passo); });
-    });
-    sl.querySelectorAll('.mesa-svg .cad').forEach(function (c, i) { setTimeout(function () { c.classList.add('on'); }, calmo ? 0 : 700 + i * 260); });
-  }
-  var vids = document.querySelectorAll('.slide video');
-  if ('IntersectionObserver' in window && !calmo) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) entrar(e.target); }); }, { threshold: 0.25 });
-    slides.forEach(function (sl) { io.observe(sl); });
-    var iov = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: 0.3 });
-    vids.forEach(function (v) { iov.observe(v); });
-  } else { slides.forEach(entrar); }
-
-  var visor = document.getElementById('visor'), vv = document.getElementById('visorVideo'), ultimo = null;
-  function abrir(v, b) {
-    ultimo = b; v.pause();
-    vv.src = v.getAttribute('src'); vv.poster = v.getAttribute('poster') || ''; vv.muted = false; vv.currentTime = 0;
-    visor.hidden = false; document.body.style.overflow = 'hidden'; vv.play().catch(function () {});
-    document.getElementById('visorFechar').focus();
-  }
-  function fechar() {
-    vv.pause(); vv.removeAttribute('src'); vv.load(); visor.hidden = true; document.body.style.overflow = '';
-    if (ultimo) ultimo.focus();
-  }
-  document.querySelectorAll('.vid').forEach(function (f) {
-    var v = f.querySelector('video'), b = f.querySelector('.ampliar');
-    v.addEventListener('click', function () { abrir(v, b); }); b.addEventListener('click', function () { abrir(v, b); });
-  });
-  document.getElementById('visorFechar').addEventListener('click', fechar);
-  visor.addEventListener('click', function (e) { if (e.target === visor) fechar(); });
-
-  // preços: digite NEXO
-  var V = {"iv":"ZQsOSJJVK4pdnN8M","ct":"ZEYdmwQq3gvcHHmTTjXVVJuoiwTT6kGic+izuzBxUiHLn37nauUbvTSBNLltWK8vGVZir/WDaYfNf8I="}, precos = document.querySelectorAll('.preco[data-i]'), buf = '', aberto = false, campo = document.getElementById('codigo');
-  function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
-  async function tentar(cod) {
-    if (!(window.crypto && crypto.subtle)) return;
-    var h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mesa:' + cod));
-    var k = await crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['decrypt']);
-    try {
-      var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(V.iv) }, k, b64(V.ct));
-      var lista = JSON.parse(new TextDecoder().decode(t)); aberto = true; buf = '';
-      precos.forEach(function (p) { p.textContent = lista[+p.dataset.i]; p.classList.remove('oculto'); p.classList.remove('revelado'); void p.offsetWidth; p.classList.add('revelado'); });
-    } catch (e) {}
-  }
-  function esconder() { aberto = false; precos.forEach(function (p) { p.textContent = 'Valor em conversa'; p.classList.add('oculto'); p.classList.remove('revelado'); }); }
-  function letra(ch) { buf = (buf + ch.toUpperCase()).replace(/[^A-Z]/g, '').slice(-4); if (buf === 'NEXO') tentar(buf); }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!visor.hidden) { fechar(); return; } if (aberto) { esconder(); return; } }
-    if (document.activeElement === campo) return;
-    if (e.key && e.key.length === 1 && /[a-zA-Z]/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) letra(e.key);
-  });
-  campo.addEventListener('input', function () { var v = campo.value; if (v) letra(v.slice(-1)); if (v.length > 10) campo.value = ''; });
-  precos.forEach(function (p) { p.addEventListener('click', function () { campo.focus(); }); });
+// preços: digite NEXO
+(function(){
+ var V={"iv":"ZQsOSJJVK4pdnN8M","ct":"ZEYdmwQq3gvcHHmTTjXVVJuoiwTT6kGic+izuzBxUiHLn37nauUbvTSBNLltWK8vGVZir/WDaYfNf8I="},precos=document.querySelectorAll('.preco[data-i]'),buf='',aberto=false,campo=document.getElementById('codigo');
+ function b64(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}
+ async function tentar(cod){
+  if(!(window.crypto&&crypto.subtle))return;
+  var h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mesa:'+cod));
+  var k=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt']);
+  try{var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(V.iv)},k,b64(V.ct));
+   var lista=JSON.parse(new TextDecoder().decode(t));aberto=true;buf='';
+   precos.forEach(function(p){p.textContent=lista[+p.dataset.i];p.classList.remove('oculto');p.classList.remove('revelado');void p.offsetWidth;p.classList.add('revelado')});
+  }catch(e){}
+ }
+ function esconder(){aberto=false;precos.forEach(function(p){p.textContent='Valor em conversa';p.classList.add('oculto');p.classList.remove('revelado')})}
+ function letra(ch){buf=(buf+ch.toUpperCase()).replace(/[^A-Z]/g,'').slice(-4);if(buf==='NEXO')tentar(buf)}
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&aberto){esconder();return}
+  if(document.activeElement===campo)return;
+  if(e.key&&e.key.length===1&&/[a-zA-Z]/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey)letra(e.key);
+ });
+ campo.addEventListener('input',function(){var v=campo.value;if(v)letra(v.slice(-1));if(v.length>10)campo.value=''});
+ precos.forEach(function(p){p.addEventListener('click',function(){campo.focus()})});
 })();
 </script>
 </body>
