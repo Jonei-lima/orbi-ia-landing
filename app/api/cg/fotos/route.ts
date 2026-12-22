@@ -20,7 +20,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ ok: false, error: "Preencha seu nome e marque a autorização." }, { status: 400 });
       }
       const { data: novo, error } = await supabase.from("cg_contatos")
-        .insert({ whatsapp, nome, origem: "galeria", consentimento_lgpd: true, observacoes: "Cadastro pela galeria de fotos do Episódio 1" })
+        .insert({ whatsapp, nome, origem: "galeria", consentimento_lgpd: true, observacoes: `Cadastro pela galeria de fotos (${evento})` })
         .select("id,nome").single();
       if (error || !novo) throw error;
       contato = novo;
