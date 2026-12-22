@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { supabase, whatsBR, insta, getEvento, sendWhats, quando, perfilDe, semColunaPerfil, restricaoDe, qrToken, qrPng, sendWhatsImagem } from "../_lib";
 
 // Grupos com limite de lugares por jantar (o limite vem do banco)
-const GRUPOS: Record<string, string> = { profissionais: "profissionais de arquitetura, design e engenharia", influenciadores: "influenciadores" };
+const GRUPOS: Record<string, string> = { profissionais: "profissionais de arquitetura, design e engenharia", influenciadores: "influenciadores", equipe_lar: "a equipe da Lar Brasileiro" };
 function textoEspera(primeiro: string, data: string, motivo?: string, limite?: number) {
   const g = GRUPOS[motivo || ""];
   const pergunta = "Se houver alguma desistência, você quer que eu te avise para decidir se ainda quer ir? É só me responder por aqui.";
