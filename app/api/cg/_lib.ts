@@ -70,6 +70,7 @@ const PERFIS: Record<string, string> = {
   chef: "Chef",
   fornecedor: "Fornecedor ou parceiro",
   equipe: "Equipe do projeto",
+  equipe_lar: "Equipe Lar Brasileiro",
   acompanhante: "Acompanhante de convidado",
   outro: "Outro",
 };
