@@ -29,7 +29,7 @@ section{padding:96px 0}
 .menu summary{list-style:none;cursor:pointer;color:var(--cream);font-size:14px;font-weight:700}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary::after{content:"";display:inline-block;margin-left:6px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--gold);vertical-align:2px}
-.menu .dd{position:absolute;right:0;top:30px;min-width:230px;background:var(--cream);border-radius:12px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.menu .dd{position:absolute;right:0;top:30px;min-width:230px;width:max-content;max-width:min(360px,calc(100vw - 32px));background:var(--cream);border-radius:12px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .menu .dd a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
 .menu .dd a:hover{background:#fff}
 .menu .dd small{display:block;padding:8px 12px 2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -137,9 +137,9 @@ footer a{color:var(--gold);text-decoration:none}
 <header class="nav"><div class="wrap"><a href="/"><img src="/cozinhagourmet/img/cg-logo.png" alt="Cozinha Gourmet"></a>
  <nav class="menu">
   <a class="cta ini" href="/">← Início</a>
-  <details><summary>Fotos</summary><div class="dd"><a href="/fotos?ep=1">Primeiro Episódio · Lar Brasileiro</a><a href="/fotos?ep=2">Segundo Episódio · Lar Brasileiro</a></div></details>
-  <details><summary>Vídeos</summary><div class="dd"><a href="/videos#ep1">Primeiro Episódio · Lar Brasileiro</a><small>Arquivo</small><a href="/videos#rondonopolis">Episódios de Rondonópolis</a></div></details>
-  <details><summary>Receitas</summary><div class="dd"><a href="/episodios/lar-brasileiro#receitas">Primeiro Episódio · Lar Brasileiro</a><a href="/ep2#receitas">Segundo Episódio · Lar Brasileiro</a></div></details>
+  <details><summary>Fotos</summary><div class="dd"><a href="/fotos?ep=1">Episódio 1</a><a href="/fotos?ep=2">Episódio 2</a></div></details>
+  <details><summary>Vídeos</summary><div class="dd"><a href="/videos#ep1">T01 E01 · Arroz de Polvo · Chef Ricardo Cleto · Lar Brasileiro</a><small>Arquivo</small><a href="/videos#rondonopolis">Episódios de Rondonópolis</a></div></details>
+  <details><summary>Receitas</summary><div class="dd"><a href="/episodios/lar-brasileiro#receitas">T01 E01 · Arroz de Polvo · Chef Ricardo Cleto · Lar Brasileiro</a><a href="/ep2#receitas">T01 E02 · Paella Caipira · Chef Antonello · Lar Brasileiro</a></div></details>
   <a class="cta" href="/#marcas">Para marcas</a>
  </nav></div></header>
 <section class="topo"><div class="ph"></div><div class="wrap">
@@ -190,7 +190,7 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
  </div>
 </article><article class="rec" id="paella">
- <div class="rh"><div><p class="k">Prato principal · para 6 pessoas</p><h3>Paella Caipira</h3><p class="lead">O prato principal da noite: a paella de volta às raízes de comida de roça, com as carnes do interior no lugar dos frutos do mar, açafrão, pimentões e salsinha.</p></div><img src="/cozinhagourmet/img/ep2/paella-chef.jpg" alt="Chef Luciano Antonello com a paella caipira" loading="lazy" class="v" style="object-position:50% 30%"></div>
+ <div class="rh"><div><p class="k">Prato principal · para 6 pessoas</p><h3>Paella Caipira</h3><p class="lead">O prato principal da noite: a paella de volta às raízes de comida de roça, com as carnes do interior no lugar dos frutos do mar, açafrão, pimentões e salsinha.</p></div><img src="/cozinhagourmet/img/ep2/paella-chef.jpg" alt="Chef Luciano Antonello com a paella caipira" loading="lazy" class="v" style="object-position:50% 45%"></div>
  <div class="rb">
   <div class="ing"><h4>Ingredientes</h4><ul><li><b>600 g</b> de arroz parboilizado</li><li><b>500 g</b> de sobrecoxa de frango desossada</li><li><b>400 g</b> de copa-lombo suína</li><li><b>300 g</b> de contra-filé</li><li><b>1</b> linguiça calabresa (200 a 250 g)</li><li><b>200 g</b> de bacon</li><li><b>1</b> pimentão amarelo</li><li><b>1</b> pimentão vermelho</li><li><b>2</b> cebolas médias</li><li><b>5</b> dentes de alho</li><li><b>½ lata</b> de milho-verde</li><li><b>150 g</b> de ervilha congelada</li><li><b>100 g</b> de azeitona preta</li><li><b>1 c. chá</b> de açafrão em pó</li><li><b>1 c. chá</b> de páprica doce</li><li><b>½ maço</b> de salsinha</li><li><b>3 c. sopa</b> de azeite</li><li><b>1,2 litro</b> de água ou caldo de frango, aproximadamente</li><li>Sal e pimenta-do-reino a gosto</li></ul></div>
   <div class="prep"><h4>Modo de preparo</h4><ol><li><h4>O preparo</h4><p>Corte o frango, a copa-lombo e o contra-filé em cubos médios. Corte a calabresa em rodelas e o bacon em cubinhos. Pique a cebola, o alho e os pimentões.</p></li><li><h4>Bacon e calabresa</h4><p>Numa paellera ou panela larga e baixa, aqueça o azeite e frite o bacon até começar a dourar. Junte a calabresa, deixe dourar e reserve os dois.</p></li><li><h4>As carnes</h4><p>Na mesma panela, doure separadamente o frango, a copa-lombo e o contra-filé. Não coloque tudo de uma vez: as carnes soltam água e cozinham em vez de dourar.</p></li><li><h4>O refogado</h4><p>Acrescente a cebola e o alho e refogue até dourarem levemente. Junte os pimentões e a páprica.</p></li><li><h4>Tudo de volta à panela</h4><p>Volte todas as carnes para a panela, com o milho, a azeitona e o açafrão. Misture bem.</p></li><li><h4>O arroz</h4><p>Coloque o arroz cru e misture delicadamente, para envolver os grãos no tempero. Adicione cerca de 1,2 litro de caldo quente, misture uma última vez, acerte o sal e distribua as carnes pela panela.</p></li><li><h4>O cozimento</h4><p>Cozinhe em fogo médio-baixo, sem mexer, por 18 a 25 minutos, observando o ponto do arroz. Se precisar, acrescente um pouco mais de caldo quente. Quando o arroz estiver quase pronto, espalhe a ervilha por cima.</p></li><li><h4>O descanso</h4><p>Desligue o fogo, cubra parcialmente e deixe descansar por 5 a 10 minutos. Finalize com salsinha picada e sirva na própria paellera.</p></li></ol>

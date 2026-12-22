@@ -27,7 +27,7 @@ section{padding:96px 0}
 .menu summary{list-style:none;cursor:pointer;color:var(--cream);font-size:14px;font-weight:700}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary::after{content:"";display:inline-block;margin-left:6px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--gold);vertical-align:2px}
-.menu .dd{position:absolute;right:0;top:30px;min-width:230px;background:var(--cream);border-radius:12px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.menu .dd{position:absolute;right:0;top:30px;min-width:230px;width:max-content;max-width:min(360px,calc(100vw - 32px));background:var(--cream);border-radius:12px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .menu .dd a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
 .menu .dd a:hover{background:#fff}
 .menu .dd small{display:block;padding:8px 12px 2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -74,9 +74,9 @@ footer a{color:var(--gold);text-decoration:none}
 <header class="nav"><div class="wrap"><a href="/"><img src="/cozinhagourmet/img/cg-logo.png" alt="Cozinha Gourmet"></a>
  <nav class="menu">
   <a class="cta ini" href="/">← Início</a>
-  <details><summary>Fotos</summary><div class="dd"><a href="/fotos?ep=1">Primeiro Episódio · Lar Brasileiro</a><a href="/fotos?ep=2">Segundo Episódio · Lar Brasileiro</a></div></details>
-  <details><summary>Vídeos</summary><div class="dd"><a href="/videos#ep1">Primeiro Episódio · Lar Brasileiro</a><small>Arquivo</small><a href="/videos#rondonopolis">Episódios de Rondonópolis</a></div></details>
-  <details><summary>Receitas</summary><div class="dd"><a href="/episodios/lar-brasileiro#receitas">Primeiro Episódio · Lar Brasileiro</a><a href="/ep2#receitas">Segundo Episódio · Lar Brasileiro</a></div></details>
+  <details><summary>Fotos</summary><div class="dd"><a href="/fotos?ep=1">Episódio 1</a><a href="/fotos?ep=2">Episódio 2</a></div></details>
+  <details><summary>Vídeos</summary><div class="dd"><a href="/videos#ep1">T01 E01 · Arroz de Polvo · Chef Ricardo Cleto · Lar Brasileiro</a><small>Arquivo</small><a href="/videos#rondonopolis">Episódios de Rondonópolis</a></div></details>
+  <details><summary>Receitas</summary><div class="dd"><a href="/episodios/lar-brasileiro#receitas">T01 E01 · Arroz de Polvo · Chef Ricardo Cleto · Lar Brasileiro</a><a href="/ep2#receitas">T01 E02 · Paella Caipira · Chef Antonello · Lar Brasileiro</a></div></details>
   <a class="cta" href="/#marcas">Para marcas</a>
  </nav></div></header>
 <section class="topo"><div class="wrap">
