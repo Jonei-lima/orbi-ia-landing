@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel Kanonet - Fabiana</title>
+<style>
+  :root {
+    --verde: #25D366;
+    --verde-escuro: #128C7E;
+    --fundo: #f0f2f5;
+    --painel: #ffffff;
+    --texto: #111b21;
+    --texto-sec: #667781;
+    --borda: #e9edef;
+    --bolha-user: #ffffff;
+    --bolha-assistant: #d9fdd3;
+    --bolha-manual: #cfe9ff;
+    --perigo: #e74c3c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ---------- TELA DE SENHA ---------- */
+  #login-screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #128C7E, #075E54);
+  }
+  #login-box {
+    background: var(--painel);
+    padding: 40px 36px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    width: 320px;
+    text-align: center;
+  }
+  #login-box h1 {
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+  #login-box p {
+    color: var(--texto-sec);
+    font-size: 13px;
+    margin: 0 0 24px;
+  }
+  #login-box input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  #login-box input:focus { border-color: var(--verde-escuro); }
+  #login-box button {
+    width: 100%;
+    padding: 12px;
+    background: var(--verde-escuro);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  #login-box button:hover { background: #0e6f61; }
+  #login-error {
+    color: var(--perigo);
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 16px;
+  }
+
+  /* ---------- APP ---------- */
+  #app {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+  }
+  #app.visible { display: flex; }
+
+  #sidebar {
+    width: 340px;
+    min-width: 280px;
+    background: var(--painel);
+    border-right: 1px solid var(--borda);
+    display: flex;
+    flex-direction: column;
+  }
+  #sidebar-header {
+    background: var(--verde-escuro);
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #sidebar-header h2 { font-size: 16px; margin: 0; }
+  #sidebar-header button {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  #search-box {
+    padding: 10px;
+    border-bottom: 1px solid var(--borda);
+  }
+  #search-box input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    font-size: 13px;
+    outline: none;
+  }
+  #leads-list {
+    flex: 1;
+    overflow-y: auto;
+  }
+  .lead-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--borda);
+    cursor: pointer;
+  }
+  .lead-item:hover { background: #f5f6f6; }
+  .lead-item.active { background: #e9edef; }
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--verde-escuro);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .lead-info { flex: 1; min-width: 0; }
+  .lead-name {
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lead-meta {
+    font-size: 12px;
+    color: var(--texto-sec);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .badge-pausada {
+    font-size: 10px;
+    background: #ffe1b3;
+    color: #8a5a00;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .badge-segmento {
+    font-size: 10px;
+    background: #e3f3ff;
+    color: #1a6ea0;
+    padding: 2px 6px;
+    border-radius: 10px;
+    text-transform: capitalize;
+  }
+  #empty-leads {
+    padding: 24px 16px;
+    color: var(--texto-sec);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* ---------- CONVERSA ---------- */
+  #conversation {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #efeae2;
+  }
+  #conv-header {
+    background: var(--painel);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #conv-header .avatar { width: 38px; height: 38px; font-size: 13px; }
+  #conv-title { font-size: 15px; font-weight: 600; }
+  #conv-subtitle { font-size: 12px; color: var(--texto-sec); }
+  #conv-header-actions { margin-left: auto; }
+  #btn-reativar {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    display: none;
+  }
+  #btn-reativar:hover { background: #1fb856; }
+
+  #placeholder {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto-sec);
+    font-size: 14px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .msg-row {
+    display: flex;
+    width: 100%;
+  }
+  .msg-row.out { justify-content: flex-end; }
+  .msg-row.in { justify-content: flex-start; }
+  .bubble {
+    max-width: 60%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .bubble.user { background: var(--bolha-user); border-top-left-radius: 0; }
+  .bubble.assistant { background: var(--bolha-assistant); border-top-right-radius: 0; }
+  .bubble.manual { background: var(--bolha-manual); border-top-right-radius: 0; }
+  .bubble .meta {
+    font-size: 10px;
+    color: var(--texto-sec);
+    margin-top: 4px;
+    text-align: right;
+  }
+  .tag-manual {
+    font-size: 9px;
+    background: #1a6ea0;
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+
+  #pausada-banner {
+    display: none;
+    background: #fff3cd;
+    color: #8a5a00;
+    padding: 8px 20px;
+    font-size: 12px;
+    text-align: center;
+    border-top: 1px solid #f0e0a8;
+  }
+
+  #input-bar {
+    display: flex;
+    gap: 10px;
+    padding: 14px 20px;
+    background: var(--painel);
+    border-top: 1px solid var(--borda);
+  }
+  #input-bar textarea {
+    flex: 1;
+    resize: none;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    max-height: 90px;
+  }
+  #input-bar button {
+    background: var(--verde-escuro);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  #input-bar button:disabled { background: #aaa; cursor: not-allowed; }
+
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; }
+  /* ---------- KANONET: ajustes ---------- */
+  #login-box input { margin-bottom: 10px; }
+  #sidebar-header .sub { font-size: 11px; opacity: .85; font-weight: 400; margin-top: 2px; }
+  #sidebar-header .acoes { display: flex; gap: 6px; }
+  #metricas { display: flex; gap: 8px; padding: 10px; border-bottom: 1px solid var(--borda); font-size: 12px; }
+  .metrica { flex: 1; background: #f5f6f6; border-radius: 8px; padding: 8px; }
+  .metrica b { display: block; font-size: 16px; color: var(--texto); }
+  .metrica span { color: var(--texto-sec); }
+  #sdr-status { padding: 6px 10px; font-size: 11px; border-bottom: 1px solid var(--borda); color: var(--texto-sec); }
+  #sdr-status.pausado { background: #fdecea; color: #a12a1d; font-weight: 600; }
+  #filtros { display: flex; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--borda); flex-wrap: wrap; }
+  .filtro { border: 1px solid var(--borda); background: #fff; border-radius: 14px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--texto-sec); }
+  .filtro.ativo { background: var(--verde-escuro); color: #fff; border-color: var(--verde-escuro); }
+  .filtro .n { font-weight: 600; margin-left: 3px; }
+  .badge { font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: 600; }
+  .b-enc { background: #e3f3ff; color: #1a6ea0; }
+  .b-atend { background: #d9fdd3; color: #0e6f61; }
+  .b-parou { background: #fde2e1; color: #a12a1d; }
+  .b-saiu { background: #eee; color: #666; }
+  .b-pausa { background: #ffe1b3; color: #8a5a00; }
+  .lead-prev { font-size: 12px; color: var(--texto-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lead-hora { font-size: 11px; color: var(--texto-sec); margin-left: auto; flex-shrink: 0; align-self: flex-start; }
+  #conv-header-actions { display: flex; gap: 8px; }
+  #conv-header-actions button { border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 600; }
+  #btn-pausar { background: #ffe1b3; color: #8a5a00; }
+  #btn-liberar { background: var(--verde); color: #fff; }
+  #btn-voltar { display: none; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--texto-sec); padding: 0 6px 0 0; }
+  #ficha { background: #fff; border-bottom: 1px solid var(--borda); padding: 8px 20px; font-size: 12px; color: var(--texto-sec); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  #ficha b { color: var(--texto); font-weight: 600; }
+  .tag-ia { font-size: 9px; background: #0e6f61; color: #fff; padding: 1px 5px; border-radius: 6px; margin-right: 4px; }
+  .msg-row.sis { justify-content: center; }
+  .bubble.sistema { background: #fff3cd; color: #8a5a00; font-size: 12px; max-width: 80%; }
+  #janela-aviso { display: none; background: #fdecea; color: #a12a1d; padding: 8px 20px; font-size: 12px; text-align: center; border-top: 1px solid #f5c6c2; }
+  @media (max-width: 760px) {
+    #sidebar { width: 100%; min-width: 0; }
+    #conversation { display: none; }
+    #app.conversa-aberta #sidebar { display: none; }
+    #app.conversa-aberta #conversation { display: flex; }
+    #btn-voltar { display: inline-block; }
+    .bubble { max-width: 85%; }
+    #conv-header { padding: 10px 12px; }
+    #conv-header-actions button { padding: 6px 8px; font-size: 11px; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div id="login-screen">
+  <div id="login-box">
+    <h1>Painel Kanonet</h1>
+    <p>Atendimento WhatsApp &middot; Fabiana</p>
+    <input type="email" id="email-input" placeholder="E-mail" autocomplete="username">
+    <input type="password" id="password-input" placeholder="Senha" autocomplete="current-password">
+    <button id="btn-login">Entrar</button>
+    <div id="login-error"></div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="sidebar">
+    <div id="sidebar-header">
+      <div>
+        <h2>Contatos &middot; Kanonet</h2>
+        <div class="sub" id="usuario-nome"></div>
+      </div>
+      <div class="acoes">
+        <button id="btn-refresh-leads">Atualizar</button>
+        <button id="btn-sair">Sair</button>
+      </div>
+    </div>
+    <div id="metricas">
+      <div class="metrica"><b id="m-qualif">-</b><span>qualificados no mês (meta 40)</span></div>
+      <div class="metrica"><b id="m-env">-</b><span>prospecções no mês</span></div>
+      <div class="metrica"><b id="m-lim">-</b><span>dias limitados pela Meta</span></div>
+    </div>
+    <div id="sdr-status">Prospecção: carregando...</div>
+    <div id="filtros">
+      <button class="filtro ativo" data-f="todos">Todos<span class="n" id="n-todos"></span></button>
+      <button class="filtro" data-f="encaminhados">Encaminhados<span class="n" id="n-encaminhados"></span></button>
+      <button class="filtro" data-f="parou">Parou de responder<span class="n" id="n-parou"></span></button>
+      <button class="filtro" data-f="sairam">Saíram<span class="n" id="n-sairam"></span></button>
+    </div>
+    <div id="search-box">
+      <input type="text" id="search-input" placeholder="Buscar por nome, empresa ou telefone...">
+    </div>
+    <div id="leads-list"></div>
+  </div>
+
+  <div id="conversation">
+    <div id="placeholder">Selecione um contato na lista ao lado para ver a conversa.</div>
+
+    <div id="conv-view" style="display:none; flex:1; flex-direction:column; min-height:0;">
+      <div id="conv-header">
+        <button id="btn-voltar" title="Voltar">&#8592;</button>
+        <div class="avatar" id="conv-avatar">?</div>
+        <div style="min-width:0">
+          <div id="conv-title">-</div>
+          <div id="conv-subtitle">-</div>
+        </div>
+        <div id="conv-header-actions">
+          <button id="btn-pausar">Pausar Fabiana</button>
+          <button id="btn-liberar">Liberar Fabiana</button>
+        </div>
+      </div>
+      <div id="ficha"></div>
+      <div id="messages"></div>
+      <div id="pausada-banner"></div>
+      <div id="janela-aviso"></div>
+      <div id="input-bar">
+        <textarea id="msg-input" placeholder="Escreva sua resposta (a Fabiana pausa enquanto você conversa)..." rows="1"></textarea>
+        <button id="btn-send" title="Enviar">&#10148;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- CONFIG ----------
+  const SUPABASE_URL = "https://pzjatqtpkelwpemydgxm.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_91ov6EnXkXqpjgB6FKV9kg_mBTzWAPs"; // Supabase > Project Settings > API Keys > Publishable key (sb_publishable_...)
+  const N8N_ACAO = "https://orbi-prod-n8n.1vjiuq.easypanel.host/webhook/kanonet-painel-acao";
+  const POLL_MS = 15000;
+  const META_MES = 40;
+
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ---------- HELPERS ----------
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3500);
+  }
+  function initials(name) {
+    if (!name) return "?";
+    if (/^[\d(+]/.test(name.trim())) return "#";
+    return name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  }
+  function fmtTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return "";
+    const now = new Date();
+    if (d.toDateString() === now.toDateString())
+      return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " " +
+           d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function fmtTel(t) {
+    const x = String(t || "").replace(/\D/g, "");
+    const m = x.match(/^55(\d{2})(\d{4,5})(\d{4})$/);
+    return m ? `(${m[1]}) ${m[2]}-${m[3]}` : (t || "");
+  }
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str == null ? "" : String(str);
+    return div.innerHTML;
+  }
+  function nomeLead(l) { return l.nome || l.nome_whatsapp || l.empresa || fmtTel(l.telefone) || "Sem nome"; }
+
+  async function acao(body) {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) throw new Error("sessão expirada, entre de novo");
+    const res = await fetch(N8N_ACAO, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + session.access_token },
+      body: JSON.stringify(body)
+    });
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok || data.ok === false) throw new Error(data.motivo || data.erro || ("erro " + res.status));
+    return data;
+  }
+
+  // ---------- STATE ----------
+  let leads = [];
+  let selectedLeadId = null;
+  let filtro = "todos";
+  let pollTimer = null;
+  let booted = false;
+
+  // ---------- LOGIN ----------
+  const loginScreen = document.getElementById("login-screen");
+  const appEl = document.getElementById("app");
+  const emailInput = document.getElementById("email-input");
+  const pwInput = document.getElementById("password-input");
+  const loginErr = document.getElementById("login-error");
+
+  async function tryLogin() {
+    loginErr.textContent = "";
+    const { error } = await sb.auth.signInWithPassword({ email: emailInput.value.trim(), password: pwInput.value });
+    if (error) { loginErr.textContent = "E-mail ou senha incorretos."; pwInput.value = ""; pwInput.focus(); return; }
+    await entrar();
+  }
+  async function entrar() {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return;
+    const { data: u } = await sb.from("painel_usuarios").select("nome, papel, ativo").eq("user_id", user.id).maybeSingle();
+    if (!u || !u.ativo) {
+      await sb.auth.signOut();
+      loginErr.textContent = "Este usuário não tem acesso ao painel da Kanonet.";
+      return;
+    }
+    document.getElementById("usuario-nome").textContent = u.nome;
+    loginScreen.style.display = "none";
+    appEl.classList.add("visible");
+    boot();
+  }
+  document.getElementById("btn-login").addEventListener("click", tryLogin);
+  pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryLogin(); });
+  document.getElementById("btn-sair").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
+
+  sb.auth.getSession().then(({ data: { session } }) => { if (session) entrar(); else emailInput.focus(); });
+
+  // ---------- BOOT ----------
+  function boot() {
+    if (booted) return;
+    booted = true;
+    loadAll();
+    document.getElementById("btn-refresh-leads").addEventListener("click", () => loadAll());
+    document.getElementById("search-input").addEventListener("input", renderLeads);
+    document.querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
+      filtro = b.dataset.f;
+      document.querySelectorAll(".filtro").forEach(x => x.classList.toggle("ativo", x === b));
+      renderLeads();
+    }));
+    document.getElementById("btn-send").addEventListener("click", sendMessage);
+    document.getElementById("msg-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    });
+    document.getElementById("btn-pausar").addEventListener("click", () => mudarPausa(true));
+    document.getElementById("btn-liberar").addEventListener("click", () => mudarPausa(false));
+    document.getElementById("btn-voltar").addEventListener("click", () => {
+      appEl.classList.remove("conversa-aberta");
+      selectedLeadId = null;
+      renderLeads();
+    });
+    pollTimer = setInterval(() => {
+      loadLeads(true);
+      if (selectedLeadId) loadMessages(selectedLeadId, true);
+    }, POLL_MS);
+    setInterval(loadMetricas, 5 * 60 * 1000);
+  }
+  function loadAll() { loadLeads(); loadMetricas(); }
+
+  // ---------- MÉTRICAS ----------
+  async function loadMetricas() {
+    const mes = new Date(); mes.setDate(1);
+    const iso = mes.toISOString().slice(0, 7) + "-01";
+    try {
+      const [q, d, cb] = await Promise.all([
+        sb.from("v_qualificados_por_mes").select("qualificados").eq("mes", iso).maybeSingle(),
+        sb.from("v_dias_limitados_por_mes").select("dias_limitados_meta, enviados").eq("mes", iso).maybeSingle(),
+        sb.from("sdr_circuit_breaker").select("pausado, motivo, pausado_em").eq("id", 1).maybeSingle()
+      ]);
+      document.getElementById("m-qualif").textContent = (q.data ? q.data.qualificados : 0) + " / " + META_MES;
+      document.getElementById("m-env").textContent = d.data ? d.data.enviados : 0;
+      document.getElementById("m-lim").textContent = d.data ? d.data.dias_limitados_meta : 0;
+      const st = document.getElementById("sdr-status");
+      if (cb.data && cb.data.pausado) {
+        st.className = "pausado";
+        st.textContent = "Prospecção PAUSADA desde " + fmtTime(cb.data.pausado_em) + ": " + (cb.data.motivo || "");
+      } else {
+        st.className = "";
+        st.textContent = "Prospecção: funcionando normalmente.";
+      }
+    } catch (e) { console.error(e); }
+  }
+
+  // ---------- LEADS ----------
+  async function loadLeads(silent) {
+    const { data, error } = await sb.from("v_painel_leads").select("*")
+      .order("ultima_atividade", { ascending: false, nullsFirst: false }).limit(500);
+    if (error) { if (!silent) toast("Erro ao carregar contatos: " + error.message); console.error(error); return; }
+    leads = data || [];
+    renderLeads();
+    if (selectedLeadId) renderHeader();
+  }
+
+  function passaFiltro(l) {
+    if (filtro === "encaminhados") return !!l.encaminhado_em && !l.opt_out;
+    if (filtro === "parou") return l.parou_de_responder;
+    if (filtro === "sairam") return l.opt_out;
+    return true;
+  }
+
+  function renderLeads() {
+    const q = document.getElementById("search-input").value.trim().toLowerCase();
+    const list = document.getElementById("leads-list");
+    document.getElementById("n-todos").textContent = leads.length;
+    document.getElementById("n-encaminhados").textContent = leads.filter(l => l.encaminhado_em && !l.opt_out).length;
+    document.getElementById("n-parou").textContent = leads.filter(l => l.parou_de_responder).length;
+    document.getElementById("n-sairam").textContent = leads.filter(l => l.opt_out).length;
+
+    const filtered = leads.filter(passaFiltro).filter(l => {
+      if (!q) return true;
+      return [l.nome, l.nome_whatsapp, l.empresa, l.telefone].some(v => String(v || "").toLowerCase().includes(q));
+    });
+    list.innerHTML = "";
+    if (filtered.length === 0) { list.innerHTML = `<div id="empty-leads">Nenhum contato aqui.</div>`; return; }
+
+    filtered.forEach(l => {
+      const badges = [];
+      if (l.opt_out) badges.push('<span class="badge b-saiu">saiu</span>');
+      else if (l.parou_de_responder) badges.push('<span class="badge b-parou">parou de responder</span>');
+      if (!l.opt_out && l.status === "em_atendimento") badges.push('<span class="badge b-atend">em atendimento</span>');
+      else if (!l.opt_out && l.encaminhado_em) badges.push('<span class="badge b-enc">encaminhado</span>');
+      if (!l.opt_out && l.ia_parada) badges.push('<span class="badge b-pausa">Fabiana pausada</span>');
+      const quem = l.ultima_papel === "contato" ? "" : (l.ultima_papel === "humano" ? "Você: " : "Fabiana: ");
+      const item = document.createElement("div");
+      item.className = "lead-item" + (l.id === selectedLeadId ? " active" : "");
+      item.innerHTML = `
+        <div class="avatar">${escapeHtml(initials(nomeLead(l)))}</div>
+        <div class="lead-info">
+          <div class="lead-name">${escapeHtml(nomeLead(l))} ${badges.join(" ")}</div>
+          <div class="lead-meta">${l.empresa && l.nome ? escapeHtml(l.empresa) + " &middot; " : ""}${escapeHtml(fmtTel(l.telefone))}${l.origem === "prospeccao" ? " &middot; prospecção" : ""}</div>
+          <div class="lead-prev">${escapeHtml(quem + (l.ultima_mensagem || ""))}</div>
+        </div>
+        <div class="lead-hora">${fmtTime(l.ultima_atividade)}</div>`;
+      item.addEventListener("click", () => selectLead(l.id));
+      list.appendChild(item);
+    });
+  }
+
+  function selectLead(id) {
+    selectedLeadId = id;
+    renderLeads();
+    appEl.classList.add("conversa-aberta");
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("conv-view").style.display = "flex";
+    document.getElementById("messages").innerHTML = "";
+    renderHeader();
+    loadMessages(id);
+  }
+
+  function renderHeader() {
+    const l = leads.find(x => x.id === selectedLeadId);
+    if (!l) return;
+    document.getElementById("conv-avatar").textContent = initials(nomeLead(l));
+    document.getElementById("conv-title").textContent = nomeLead(l);
+    document.getElementById("conv-subtitle").textContent = fmtTel(l.telefone) +
+      (l.origem === "prospeccao" ? " · veio da prospecção" : " · chamou a Kanonet");
+    const q = l.qualificacao || {};
+    const campos = [["Empresa", l.empresa], ["Cargo", l.cargo], ["Cidade", l.cidade],
+                    ["Computadores", q.computadores], ["TI hoje", q.ti_atual], ["Maior dor", q.dor],
+                    ["Decisor", q.whatsapp_decisor || l.whatsapp_decisor]].filter(c => c[1]);
+    document.getElementById("ficha").innerHTML = campos.length
+      ? campos.map(c => `<span>${c[0]}: <b>${escapeHtml(c[1])}</b></span>`).join("")
+      : "<span>A Fabiana ainda não coletou dados deste contato.</span>";
+    document.getElementById("ficha").style.display = "flex";
+
+    const banner = document.getElementById("pausada-banner");
+    const bPausar = document.getElementById("btn-pausar");
+    const bLiberar = document.getElementById("btn-liberar");
+    if (l.opt_out) {
+      banner.style.display = "block";
+      banner.textContent = "Este contato pediu para não receber mensagens. A Fabiana não responde e a prospecção não manda mais nada.";
+      bPausar.style.display = "none"; bLiberar.style.display = "none";
+    } else if (l.pausa_manual) {
+      banner.style.display = "block";
+      banner.textContent = "Fabiana pausada para este contato até você liberar.";
+      bPausar.style.display = "none"; bLiberar.style.display = "inline-block";
+    } else if (l.ia_parada && l.pausa_ate) {
+      banner.style.display = "block";
+      banner.textContent = "Você está conversando: a Fabiana volta a responder 3 minutos depois da sua última mensagem (por volta de " +
+        new Date(l.pausa_ate).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ").";
+      bPausar.style.display = "inline-block"; bLiberar.style.display = "inline-block";
+    } else {
+      banner.style.display = "none";
+      bPausar.style.display = "inline-block"; bLiberar.style.display = "none";
+    }
+
+    const aviso = document.getElementById("janela-aviso");
+    const podeEscrever = l.janela_aberta && !l.opt_out;
+    aviso.style.display = podeEscrever || l.opt_out ? "none" : "block";
+    aviso.textContent = "Passaram mais de 24h desde a última mensagem deste contato. Pela regra da Meta, só dá para responder depois que ele mandar uma nova mensagem.";
+    document.getElementById("msg-input").disabled = !podeEscrever;
+    document.getElementById("btn-send").disabled = !podeEscrever;
+  }
+
+  // ---------- MENSAGENS ----------
+  async function loadMessages(leadId, silent) {
+    const { data, error } = await sb.from("conversas").select("papel, mensagem, tipo, created_at, wa_status")
+      .eq("lead_id", leadId).order("created_at", { ascending: true }).limit(500);
+    if (leadId !== selectedLeadId) return;
+    if (error) { if (!silent) toast("Erro ao carregar conversa: " + error.message); return; }
+    renderMessages(data || []);
+  }
+
+  function renderMessages(msgs) {
+    const box = document.getElementById("messages");
+    const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    box.innerHTML = "";
+    msgs.forEach(m => {
+      const row = document.createElement("div");
+      const bubble = document.createElement("div");
+      if (m.papel === "sistema") {
+        row.className = "msg-row sis"; bubble.className = "bubble sistema";
+        bubble.innerHTML = `${escapeHtml(m.mensagem)}<div class="meta">${fmtTime(m.created_at)}</div>`;
+      } else {
+        const out = m.papel !== "contato";
+        row.className = "msg-row " + (out ? "out" : "in");
+        bubble.className = "bubble " + (m.papel === "humano" ? "manual" : (out ? "assistant" : "user"));
+        const tag = m.papel === "humano" ? '<span class="tag-manual">você</span>' : (m.papel === "ia" ? '<span class="tag-ia">Fabiana</span>' : "");
+        const falhou = m.wa_status === "failed" ? ' &middot; <span style="color:#e74c3c">não entregue</span>' : "";
+        bubble.innerHTML = `${tag}${escapeHtml(m.mensagem)}<div class="meta">${fmtTime(m.created_at)}${falhou}</div>`;
+      }
+      row.appendChild(bubble);
+      box.appendChild(row);
+    });
+    if (nearBottom || msgs.length <= 1) box.scrollTop = box.scrollHeight;
+  }
+
+  // ---------- ENVIAR ----------
+  async function sendMessage() {
+    const input = document.getElementById("msg-input");
+    const text = input.value.trim();
+    if (!text || !selectedLeadId) return;
+    if (text.length > 4000) { toast("Mensagem muito longa (máximo 4000 caracteres)."); return; }
+    const btn = document.getElementById("btn-send");
+    btn.disabled = true; input.disabled = true;
+    try {
+      await acao({ acao: "enviar", lead_id: selectedLeadId, texto: text });
+      input.value = "";
+      await Promise.all([loadMessages(selectedLeadId, true), loadLeads(true)]);
+      toast("Mensagem enviada. A Fabiana fica pausada por 3 minutos.");
+    } catch (e) {
+      toast("Não enviou: " + e.message);
+      console.error(e);
+    } finally {
+      renderHeader();
+      if (!document.getElementById("msg-input").disabled) input.focus();
+    }
+  }
+
+  // ---------- PAUSAR / LIBERAR ----------
+  async function mudarPausa(pausar) {
+    if (!selectedLeadId) return;
+    try {
+      await acao({ acao: pausar ? "pausar" : "retomar", lead_id: selectedLeadId });
+      await loadLeads(true);
+      toast(pausar ? "Fabiana pausada para este contato até você liberar." : "Fabiana liberada para este contato.");
+    } catch (e) {
+      toast("Não deu certo: " + e.message);
+    }
+  }
+})();
+</script>
+</body>
+</html>
