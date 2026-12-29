@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
       { source: "/proposta", has: cg, destination: "/cozinhagourmet/proposta/index.html" },
       { source: "/bni", has: cg, destination: "/cozinhagourmet/bni/index.html" },
       { source: "/paguemenos", has: cg, destination: "/cozinhagourmet/paguemenos/index.html" },
+      { source: "/savegnago", has: cg, destination: "/cozinhagourmet/savegnago/index.html" },
       { source: "/goodbom", has: cg, destination: "/cozinhagourmet/goodbom/index.html" },
       { source: "/moveon", has: cg, destination: "/cozinhagourmet/moveon/index.html" },
       { source: "/episodios/lar-brasileiro", has: cg, destination: "/cozinhagourmet/episodios/lar-brasileiro/index.html" },
