@@ -356,6 +356,7 @@
   .b-parou { background: #fde2e1; color: #a12a1d; }
   .b-saiu { background: #eee; color: #666; }
   .b-pausa { background: #ffe1b3; color: #8a5a00; }
+  .b-robo { background: #e3e0f7; color: #4b3f9e; }
   .lead-prev { font-size: 12px; color: var(--texto-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lead-hora { font-size: 11px; color: var(--texto-sec); margin-left: auto; flex-shrink: 0; align-self: flex-start; }
   #conv-header-actions { display: flex; gap: 8px; }
@@ -649,7 +650,8 @@
       else if (l.parou_de_responder) badges.push('<span class="badge b-parou">parou de responder</span>');
       if (!l.opt_out && l.status === "em_atendimento") badges.push('<span class="badge b-atend">em atendimento</span>');
       else if (!l.opt_out && l.encaminhado_em) badges.push('<span class="badge b-enc">encaminhado</span>');
-      if (!l.opt_out && l.ia_parada) badges.push('<span class="badge b-pausa">Fabiana pausada</span>');
+      if (!l.opt_out && l.robo_detectado) badges.push('<span class="badge b-robo">resposta automática</span>');
+      else if (!l.opt_out && l.ia_parada) badges.push('<span class="badge b-pausa">Fabiana pausada</span>');
       const quem = l.ultima_papel === "contato" ? "" : (l.ultima_papel === "humano" ? "Você: " : "Fabiana: ");
       const item = document.createElement("div");
       item.className = "lead-item" + (l.id === selectedLeadId ? " active" : "");
@@ -700,6 +702,11 @@
       banner.style.display = "block";
       banner.textContent = "Este contato pediu para não receber mensagens. A Fabiana não responde e a prospecção não manda mais nada.";
       bPausar.style.display = "none"; bLiberar.style.display = "none";
+    } else if (l.robo_detectado) {
+      banner.style.display = "block";
+      banner.textContent = "Este número respondeu com um robô de atendimento (" + (l.robo_motivo || "resposta automática") +
+        "). A Fabiana parou para não ficar conversando com outro robô. Se uma pessoa responder e você quiser que ela volte, clique em Liberar Fabiana.";
+      bPausar.style.display = "none"; bLiberar.style.display = "inline-block";
     } else if (l.pausa_manual) {
       banner.style.display = "block";
       banner.textContent = "Fabiana pausada para este contato até você liberar.";
